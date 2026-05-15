@@ -1,0 +1,31 @@
+{
+  "_note": "Char offsets into source.txt produced by 00_extract_text.py. Part Two boundary was manually identified — no styled heading exists in this PDF.",
+  "source": "Asimov & Silverberg, Nightfall (1990), Doubleday edition",
+  "total_chars": 716817,
+  "parts": [
+    {
+      "label": "front_matter",
+      "title": null,
+      "start_char": 0,
+      "detection": "implicit (start of file)"
+    },
+    {
+      "label": "part_one",
+      "title": "Twilight",
+      "start_char": 4272,
+      "detection": "regex on 'ONE' / 'TWILIGHT' standalone indented lines, page 4"
+    },
+    {
+      "label": "part_two",
+      "title": "Nightfall",
+      "start_char": 268974,
+      "detection": "manual — first sentence 'You'd better be careful, Beenay said' on PDF page 120, cross-checked against Google Books"
+    },
+    {
+      "label": "part_three",
+      "title": "Daybreak",
+      "start_char": 427964,
+      "detection": "regex on 'THREE' / 'DAYBREAK' standalone indented lines"
+    }
+  ]
+}
