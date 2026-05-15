@@ -1,0 +1,146 @@
+{
+  "_note": "Character roster for Asimov & Silverberg, Nightfall (1990). Mention counts are approximate, derived from clean_text(source.txt). Verify in Phase 2 mention extraction. Aliases are regex-ready word-boundary tokens.",
+
+  "primary_characters": [
+    {
+      "name": "Theremon",
+      "serial": 762,
+      "role": "Journalist for the Saro City Chronicle; cynic, narrative witness",
+      "approx_mentions": 703,
+      "aliases": ["Theremon", "Theremon 762"]
+    },
+    {
+      "name": "Beenay",
+      "serial": 25,
+      "role": "Junior astronomer at Saro University Observatory; Athor's protégé",
+      "approx_mentions": 472,
+      "aliases": ["Beenay", "Beenay 25"]
+    },
+    {
+      "name": "Siferra",
+      "serial": 89,
+      "role": "Archaeologist at Saro University; field researcher of the Beklimot cycle",
+      "approx_mentions": 419,
+      "aliases": ["Siferra", "Siferra 89"]
+    },
+    {
+      "name": "Sheerin",
+      "serial": 501,
+      "role": "Psychologist at Saro University; expert on the effects of Darkness",
+      "approx_mentions": 360,
+      "aliases": ["Sheerin", "Sheerin 501"]
+    },
+    {
+      "name": "Athor",
+      "serial": 77,
+      "role": "Director of the Saro University Observatory; proves the eclipse theory",
+      "approx_mentions": 311,
+      "aliases": ["Athor", "Athor 77"]
+    },
+    {
+      "name": "Folimun",
+      "serial": 66,
+      "role": "Public-facing leader of the Apostles of Flame",
+      "approx_mentions": 137,
+      "aliases": ["Folimun", "Folimun 66"]
+    }
+  ],
+
+  "secondary_characters": [
+    {
+      "name": "Mondior",
+      "serial": 71,
+      "role": "High Apostle / chief prophet of the Apostles of Flame",
+      "approx_mentions": 82,
+      "aliases": ["Mondior", "Mondior 71"]
+    },
+    {
+      "name": "Yimot",
+      "serial": 70,
+      "role": "Junior astronomer; runs the Hideout sensory-deprivation experiment with Faro",
+      "approx_mentions": 74,
+      "aliases": ["Yimot", "Yimot 70"]
+    },
+    {
+      "name": "Balik",
+      "serial": 338,
+      "role": "Archaeologist; Siferra's field colleague at the Beklimot dig",
+      "approx_mentions": 65,
+      "aliases": ["Balik", "Balik 338"]
+    },
+    {
+      "name": "Faro",
+      "serial": 24,
+      "role": "Junior astronomer; runs the Hideout sensory-deprivation experiment with Yimot",
+      "approx_mentions": 64,
+      "aliases": ["Faro", "Faro 24"]
+    },
+    {
+      "name": "Raissta",
+      "serial": 717,
+      "role": "Beenay's contractual partner",
+      "approx_mentions": 48,
+      "aliases": ["Raissta", "Raissta 717"]
+    },
+    {
+      "name": "Kelaritan",
+      "serial": 99,
+      "role": "Director of Saro Hospital; Sheerin's clinical collaborator",
+      "approx_mentions": 44,
+      "aliases": ["Kelaritan", "Kelaritan 99"]
+    }
+  ],
+
+  "minor_characters": [
+    {"name": "Mudrin",   "serial": 505, "role": "minor",                                "approx_mentions": 28, "aliases": ["Mudrin",   "Mudrin 505"]},
+    {"name": "Cubello",  "serial": 54,  "role": "minor (lawyer-aligned figure)",        "approx_mentions": 25, "aliases": ["Cubello",  "Cubello 54"]},
+    {"name": "Liliath",  "serial": 221, "role": "minor",                                "approx_mentions": 17, "aliases": ["Liliath",  "Liliath 221"]},
+    {"name": "Galdo",    "serial": 221, "role": "minor",                                "approx_mentions": 7,  "aliases": ["Galdo",    "Galdo 221"]},
+    {"name": "Varitta",  "serial": 312, "role": "minor",                                "approx_mentions": 6,  "aliases": ["Varitta",  "Varitta 312"]},
+    {"name": "Thuvvik",  "serial": 443, "role": "minor",                                "approx_mentions": 6,  "aliases": ["Thuvvik",  "Thuvvik 443"]},
+    {"name": "Eilis",    "serial": 18,  "role": "minor",                                "approx_mentions": 5,  "aliases": ["Eilis",    "Eilis 18"]},
+    {"name": "Gistin",   "serial": 190, "role": "minor",                                "approx_mentions": 3,  "aliases": ["Gistin",   "Gistin 190"]}
+  ],
+
+  "suns": [
+    {"name": "Onos",  "canon_color": "warm yellow",   "role": "largest and brightest sun; the 'sun of day'",   "approx_mentions": 97},
+    {"name": "Dovim", "canon_color": "red-orange",    "role": "small dim red sun; the only sun in the sky at the moment of eclipse", "approx_mentions": 92},
+    {"name": "Tano",  "canon_color": "white",         "role": "one of a twin-pair (with Sitha)",                "approx_mentions": 42},
+    {"name": "Sitha", "canon_color": "white",         "role": "one of a twin-pair (with Tano)",                 "approx_mentions": 36},
+    {"name": "Trey",  "canon_color": "white",         "role": "one of a twin-pair (with Patru)",                "approx_mentions": 29},
+    {"name": "Patru", "canon_color": "white",         "role": "one of a twin-pair (with Trey)",                 "approx_mentions": 27}
+  ],
+
+  "thematic_pairings": [
+    {
+      "characters": ["Faro", "Yimot"],
+      "suns": ["Patru", "Trey"],
+      "rationale": "Both are twin pairs in canon: Faro 24 and Yimot 70 are the two young astronomers running the Hideout sensory-deprivation experiment in tandem; Patru and Trey are a white-star twin pair, described as appearing together in the sky. Strong thematic anchor for the viz."
+    }
+  ],
+
+  "places": [
+    {"name": "Kalgash",     "role": "the planet itself",                              "approx_mentions": 141},
+    {"name": "Observatory", "role": "Saro University Observatory (Athor's seat)",     "approx_mentions": 127},
+    {"name": "Saro",        "role": "principal city / Saro City",                     "approx_mentions": 93},
+    {"name": "Amgando",     "role": "Amgando National Park; refuge in Part Three",    "approx_mentions": 88},
+    {"name": "Sanctuary",   "role": "Apostles' refuge from Darkness",                 "approx_mentions": 76},
+    {"name": "Tunnel",      "role": "Tunnel of Mystery; amusement-park ride that triggered the Sheerin/Theremon thread", "approx_mentions": 69}
+  ],
+
+  "organizations": [
+    {"name": "Apostles",    "role": "Apostles of Flame; religious sect that prophesied the Darkness", "approx_mentions": 185}
+  ],
+
+  "thematic_concepts": [
+    {"name": "Darkness",  "role": "central phenomenon; what comes during Nightfall", "approx_mentions": 212},
+    {"name": "Stars",     "role": "what becomes visible during Nightfall",            "approx_mentions": 172},
+    {"name": "Nightfall", "role": "the event itself; book and Part Two title",        "approx_mentions": 25},
+    {"name": "Theptar",   "role": "Kalgash month name; eclipse occurs Theptar 19",    "approx_mentions": 19}
+  ],
+
+  "renamed_or_absent": {
+    "_note": "Characters present in the 1941 short story but absent or renamed in the 1990 novel. Listed so we don't accidentally include them in regex passes.",
+    "names": ["Latimer", "Davnet", "Aton"]
+  }
+}
