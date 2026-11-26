@@ -11,6 +11,8 @@ Next:
 2. Slice 3: the twin-pair symmetry check.
 3. Later: the final infographic, a star field (after the cover art) that animates into the character/sun chart in Three.js. The SVG viz prepares for it.
 
+This project began in 2017–2018: a Python extract plus a p5.js viz, shown in print and presentations. That work is preserved in `2018-archive/`. This repo continues it.
+
 This project lives at `~/projects/Nightfall`. It started inside the portfolio repo and moved out, with its history, on 2026-11-26. The portfolio site still lists it as a project. Original plans: `~/.claude/plans/build-a-portfolio-website-partitioned-yao.md` (written for the portfolio) and `~/.claude/plans/okay-i-want-to-harmonic-sketch.md` (avenues of analysis).
 
 ## Layout
@@ -23,6 +25,7 @@ This project lives at `~/projects/Nightfall`. It started inside the portfolio re
   - `02_visualize.py` — bundles mentions + chapters + styling → `viz/data.js`
   - `data/` — gitignored raw inputs, plus derived metadata
     - `chapter_starts.txt` — first ~10 words of each of the 44 chapters, typed from the physical book. Only used to *locate* chapters (fuzzy match); the PDF text is canonical
+- `2018-archive/` — the original 2018 mention extract (`char_df_final.csv`) and notes on it
 - `viz/slice1_overview.html` — "Nightfall Analysis" page, hand-rolled SVG. A header has a light/dark toggle (dark by default) and an About dialog. A shared filter sidebar lists major characters (fixed order), minor characters (unticked by default), suns and themes. It has two tabs:
   - **Overview:** separate Characters / Suns / Themes charts across the whole book. Only ticked entities get a row.
   - **Chapters** (`#chapters` in the URL): one column per chapter, words running down, sized to fit the window.
