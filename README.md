@@ -4,7 +4,14 @@ Exploratory analysis of character and sun mentions in Isaac Asimov & Robert Silv
 
 ## Status
 
-Slice 0 (exact-match extractor) and Slice 1 (SVG overview) are done, and chapter boundaries are in. Next: Slice 2, co-occurrence. Full plan: `~/.claude/plans/build-a-portfolio-website-partitioned-yao.md`.
+Slice 0 (exact-match extractor) and Slice 1 (the two-tab viz) are done, and chapter boundaries are in.
+
+Next:
+1. Slice 2: co-occurrence (which characters appear in the same paragraphs).
+2. Slice 3: the twin-pair symmetry check.
+3. Later: the final infographic, a star field (after the cover art) that animates into the character/sun chart in Three.js. The SVG viz prepares for it.
+
+This project lives at `~/projects/Nightfall`. It started inside the portfolio repo and moved out, with its history, on 2026-11-26. The portfolio site still lists it as a project. Original plans: `~/.claude/plans/build-a-portfolio-website-partitioned-yao.md` (written for the portfolio) and `~/.claude/plans/okay-i-want-to-harmonic-sketch.md` (avenues of analysis).
 
 ## Layout
 
@@ -58,4 +65,4 @@ The book-based tests skip automatically when `data/source.txt` is absent (it is 
 - **Physical copy owned:** Bantam edition, September 1991 (paperback). Text matches the PDF; page numbers differ.
 - **Digital working copy:** the analysis runs on a private digital copy of the 1990 Doubleday edition (`data/source.pdf` → `data/source.txt`). Both are gitignored and are never committed or published.
 - **What gets published:** only derived data — mention counts, positions, co-occurrence, and the chapter-start index (`data/chapter_starts.txt`, ~10-word anchors used to locate chapter boundaries, since the PDF text carries no chapter numbers). No running text, no long excerpts, no cover art.
-- Non-commercial, personal portfolio project.
+- Non-commercial, personal project (also shown in the portfolio).
