@@ -27,8 +27,8 @@ This project lives at `~/projects/Nightfall`. It started inside the portfolio re
     - `chapter_starts.txt` — first ~10 words of each of the 44 chapters, typed from the physical book. Only used to *locate* chapters (fuzzy match); the PDF text is canonical
 - `2018-archive/` — the original 2018 mention extract (`char_df_final.csv`) and notes on it
 - `viz/slice1_overview.html` — "Nightfall Analysis" page, hand-rolled SVG. A header has a light/dark toggle (dark by default) and an About dialog. A shared filter sidebar lists major characters (fixed order), minor characters (unticked by default), suns and themes. It has two tabs:
-  - **Overview:** separate Characters / Suns / Themes charts across the whole book. Only ticked entities get a row.
-  - **Chapters** (`#chapters` in the URL): one column per chapter, words running down, sized to fit the window.
+  - **Overview** (first tab, `#overview`): one column per chapter, words running down, sized to fit the window.
+  - **Character Journeys** (`#journeys`): separate Characters / Suns / Themes charts across the whole book. Only ticked entities get a row.
 
   Open it directly in a browser.
 

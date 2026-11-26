@@ -396,8 +396,8 @@
   <ul>
     <li>Characters are stars, each with its own point count. Suns are circles
         sized by how bright the book describes them.</li>
-    <li>Filters on the left apply to both tabs. On the Overview only ticked
-        entities get a row. On the Chapters tab the slider sets how visible
+    <li>Filters on the left apply to both tabs. On Character Journeys only
+        ticked entities get a row. On the Overview the slider sets how visible
         unticked ones stay; at 0 (the default) only the selection shows.</li>
     <li>Major characters are listed in a fixed reading order; minor
         characters are sorted by number of mentions and start unticked.</li>
@@ -415,7 +415,7 @@
     <div id="sidebar-groups"></div>
     <div class="slider-block">
       <label>
-        Unselected opacity · chapters tab
+        Unselected opacity · Overview tab
         <span class="value" id="opacity-value">0.00</span>
       </label>
       <input type="range" id="opacity-slider"
@@ -424,13 +424,28 @@
   </aside>
   <main class="main">
     <!-- Tabs share the sidebar filters. The active tab is kept in the URL
-         hash (#overview / #chapters), so a reload stays on the same tab. -->
+         hash, so a reload stays on the same tab:
+           #overview  = one column per chapter (first tab, the default)
+           #journeys  = Character Journeys: one row per entity across the book -->
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
-      <button role="tab" data-tab="chapters" aria-selected="false">Chapters</button>
+      <button role="tab" data-tab="journeys" aria-selected="false">Character Journeys</button>
     </div>
 
     <section class="tab-panel" id="panel-overview">
+      <h2>Chapter by chapter</h2>
+      <div class="lede">
+        One column per chapter, read top to bottom; column height is the
+        chapter's length in words. Within each column, characters are on the
+        left, suns in the middle and themes on the right. Selected entities
+        are drawn on top, so tick one and drop the slider to 0 to follow it
+        through the book.
+      </div>
+      <div class="chart-wrap scroll-x">
+        <svg class="chart" id="chart-chapters"></svg>
+      </div>
+    </section>
+    <section class="tab-panel" id="panel-journeys" hidden>
       <h2>Mention positions across the novel</h2>
       <div class="lede">
         Each mark is one exact-match mention in the cleaned text, with chapter
@@ -458,19 +473,6 @@
       </div>
     </section>
 
-    <section class="tab-panel" id="panel-chapters" hidden>
-      <h2>Chapter by chapter</h2>
-      <div class="lede">
-        One column per chapter, read top to bottom; column height is the
-        chapter's length in words. Within each column, characters are on the
-        left, suns in the middle and themes on the right. Selected entities
-        are drawn on top, so tick one and drop the slider to 0 to follow it
-        through the book.
-      </div>
-      <div class="chart-wrap scroll-x">
-        <svg class="chart" id="chart-chapters"></svg>
-      </div>
-    </section>
   </main>
 </div>
 
@@ -629,7 +631,7 @@
   buildGroup("Suns", suns);
   buildGroup("Themes", themes);
 
-  // ---------- overview tab: three separate charts ----------
+  // ---------- Character Journeys tab (#journeys): three separate charts ----------
   // Characters, suns and themes each get their own SVG (and card), sharing
   // the same x scale so marks line up vertically between the three.
   // Only TICKED entities get a row; unticked ones are removed, not faded.
@@ -641,9 +643,9 @@
   ];
 
   function onSelectionChange() {
-    // Overview rows depend on the selection, so it re-lays out; the
-    // chapters view keeps fixed lanes and only re-fades.
-    if (activeTab === "overview") render(); else updateVisibility();
+    // Character Journeys rows depend on the selection, so it re-lays out;
+    // the Overview's chapter columns keep fixed lanes and only re-fade.
+    if (activeTab === "journeys") renderJourneys(); else updateVisibility();
   }
 
   // Mentions grouped by entity, computed once.
@@ -653,7 +655,7 @@
     mentionsByEntity.get(m.e).push(m);
   }
 
-  function render() {
+  function renderJourneys() {
     for (const panel of OVERVIEW_PANELS) {
       const shown = panel.items.filter(e => selected.get(e.name));
       document.getElementById(panel.block).hidden = shown.length === 0;
@@ -786,11 +788,11 @@
     });
   }
 
-  // ---------- chapters tab: one column per chapter ----------
+  // ---------- Overview tab (#overview): one column per chapter ----------
   const chapEl = document.getElementById("chart-chapters");
   const CH_MARGIN = { top: 48, right: 12, bottom: 10, left: 52 };   // top holds part bands + chapter numbers
   const COL_GAP = 4;      // between chapters
-  const PART_GAP = 0;     // parts sit flush; thick dividers mark the change (as on the overview)
+  const PART_GAP = 0;     // parts sit flush; thick dividers mark the change (as on Character Journeys)
   const MIN_COL_W = 16;   // below this the wrap scrolls sideways
 
   function renderChapters() {
@@ -855,7 +857,7 @@
     const bookEnd = colX.get(lastN) + colW + COL_GAP / 2;
     const edges = { 1: partEdge(1), 2: partEdge(2), 3: partEdge(3), 4: bookEnd };
 
-    // Part-name bands, same style as the overview: tinted bar spanning the
+    // Part-name bands, same style as Character Journeys: tinted bar spanning the
     // part's columns, name centred in the part colour.
     const BAND_H = 18, bandY = CH_MARGIN.top - 42;
     for (const [p, name] of [[1, "Twilight"], [2, "Nightfall"], [3, "Daybreak"]]) {
@@ -887,7 +889,7 @@
     }
 
     // Thick solid dividers at the book's start, each part, and the end,
-    // spanning the plot height (like the overview's).
+    // spanning the plot height (like Character Journeys').
     for (const x of Object.values(edges)) {
       chapEl.appendChild(svg("line", {
         x1: x, x2: x, y1: CH_MARGIN.top, y2: CH_MARGIN.top + plotH, class: "part-line",
@@ -989,7 +991,7 @@
   });
 
   // ---------- tabs ----------
-  const TABS = ["overview", "chapters"];
+  const TABS = ["overview", "journeys"];   // first = default
   let activeTab = "overview";
   function showTab(name) {
     activeTab = TABS.includes(name) ? name : "overview";
@@ -1002,7 +1004,7 @@
   }
   function renderActive() {
     // Only the visible panel has a width to measure.
-    if (activeTab === "chapters") renderChapters(); else render();
+    if (activeTab === "overview") renderChapters(); else renderJourneys();
   }
   document.querySelectorAll(".tabs button").forEach(b =>
     b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
