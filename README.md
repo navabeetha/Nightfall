@@ -1,5 +1,7 @@
 # Nightfall — Character Mention Analysis
 
+**Live viz:** https://navabeetha.github.io/Nightfall/ (GitHub Pages, served straight from `main`; the root `index.html` forwards to `viz/slice1_overview.html`).
+
 Exploratory analysis of character and sun mentions in Isaac Asimov & Robert Silverberg's *Nightfall* (1990).
 
 ## Status
