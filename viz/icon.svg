@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Nightfall icon: an eclipse. A dark body almost covers the sun,
+       leaving a thin crescent and a corona fading from Onos gold to
+       Dovim red (the viz's sun colours). Used as favicon + header logo. -->
+  <defs>
+    <radialGradient id="corona" cx="50%" cy="50%" r="50%">
+      <stop offset="58%" stop-color="#f6c95a" stop-opacity="1"/>
+      <stop offset="74%" stop-color="#e8873a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#c0432a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#corona)"/>
+  <circle cx="32" cy="32" r="19.5" fill="#fbe3a0"/>
+  <circle cx="34.6" cy="29.8" r="19" fill="#121318"/>
+</svg>

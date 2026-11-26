@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nightfall Analysis</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <script>
   // Set the theme before first paint so the page never flashes light.
   // Default is dark; a choice made with the header toggle is remembered.
@@ -95,6 +96,9 @@
     border-bottom: 1px solid var(--rule);
   }
   .page-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 17px;
     font-weight: 600;
     margin: 0;
@@ -366,7 +370,7 @@
 </head>
 <body>
 <header class="page-header">
-  <h1>Nightfall Analysis</h1>
+  <h1><img class="logo" src="icon.svg" alt="" width="26" height="26">Nightfall Analysis</h1>
   <div class="header-actions">
     <!-- Shows the mode you'd switch TO: a sun while dark, a moon while light. -->
     <button class="about-btn icon-btn" id="theme-toggle" type="button"></button>
