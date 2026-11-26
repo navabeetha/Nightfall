@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nightfall — mention positions</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --panel-bg: #ffffff;
+    --ink: #222;
+    --ink-soft: #6a6a6a;
+    --rule: #e4e4e4;
+    --rule-soft: #f0f0f0;
+    --part-line: #b8b8b8;
+    --part-1: #4f8fd9;
+    --part-2: #e89236;
+    --part-3: #9a6bcf;
+    --unselected-opacity: 0.2;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          "Helvetica Neue", sans-serif;
+  }
+
+  .app {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ---------- sidebar ---------- */
+  .sidebar {
+    width: 260px;
+    flex: 0 0 260px;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--rule);
+    padding: 18px 14px 16px 18px;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .sidebar h1 {
+    font-size: 14px;
+    margin: 0 0 4px 0;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .sidebar .subtitle {
+    color: var(--ink-soft);
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  .group { margin-top: 14px; }
+  .group-title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .group-actions {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 10px;
+  }
+  .group-actions button {
+    background: none;
+    border: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    padding: 0 4px;
+    font: inherit;
+  }
+  .group-actions button:hover { color: var(--ink); }
+
+  .entity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .entity-row:hover { background: var(--rule-soft); }
+  .entity-row input[type="checkbox"] { margin: 0; cursor: pointer; }
+  .entity-row .swatch {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+  .entity-row .name { flex: 1; color: var(--ink); }
+  .entity-row .count {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+  }
+  .entity-row.tier-minor .name { color: var(--ink-soft); }
+
+  .slider-block {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .slider-block label {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .slider-block input[type="range"] { width: 100%; }
+  .slider-block .value {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ---------- main / chart ---------- */
+  .main {
+    flex: 1 1 auto;
+    padding: 22px 24px 30px 24px;
+    min-width: 0;
+  }
+  .main h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+  }
+  .main .lede {
+    color: var(--ink-soft);
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+
+  .chart-wrap {
+    background: var(--panel-bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px 16px 14px 16px;
+  }
+
+  svg.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  svg.chart .panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+  svg.chart .row-label {
+    font-size: 11px;
+    fill: var(--ink);
+    dominant-baseline: middle;
+  }
+  svg.chart .row-label.tier-minor { fill: var(--ink-soft); }
+  svg.chart .row-rule {
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+  svg.chart .part-line {
+    stroke: var(--part-line);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+  svg.chart .part-label {
+    font-size: 11px;
+    font-weight: 600;
+    dominant-baseline: hanging;
+  }
+  svg.chart .axis-tick {
+    font-size: 10px;
+    fill: var(--ink-soft);
+    text-anchor: middle;
+  }
+  svg.chart .axis-rule {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+  svg.chart .entity-group { transition: opacity 140ms ease; }
+  svg.chart .mention:hover {
+    stroke: #000;
+    stroke-width: 0.8;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1>Nightfall mentions</h1>
+    <div class="subtitle">Slice 1a/1b/1c · exact-match extraction</div>
+    <div id="sidebar-groups"></div>
+    <div class="slider-block">
+      <label>
+        Unselected opacity
+        <span class="value" id="opacity-value">0.20</span>
+      </label>
+      <input type="range" id="opacity-slider"
+             min="0" max="100" value="20" step="1">
+    </div>
+  </aside>
+  <main class="main">
+    <h2>Nightfall — mention positions across the novel</h2>
+    <div class="lede">
+      Each mark is one exact-match mention in the cleaned text.
+      Toggle entities on the left; the slider controls how visible the
+      unselected ones stay. Suns sized by apparent brightness in-book;
+      characters drawn as stars with varying point counts.
+    </div>
+    <div class="chart-wrap">
+      <svg class="chart" id="chart"></svg>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs = {}, children = []) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v != null) el.setAttribute(k, v);
+    }
+    for (const c of children) el.appendChild(c);
+    return el;
+  };
+
+  // Star path centered at (0,0), N points, outer R, inner r.
+  function starPath(n, R, r) {
+    const pts = [];
+    for (let i = 0; i < 2 * n; i++) {
+      const ang = (i / (2 * n)) * 2 * Math.PI - Math.PI / 2;
+      const rad = i % 2 === 0 ? R : r;
+      pts.push(`${(rad * Math.cos(ang)).toFixed(2)},${(rad * Math.sin(ang)).toFixed(2)}`);
+    }
+    return "M" + pts.join(" L") + " Z";
+  }
+
+  // Sun dot radius from apparent brightness; sqrt-scaled.
+  function sunRadius(brightness) {
+    return Math.max(2.4, Math.sqrt(brightness) * 1.25);
+  }
+
+  // ---------- layout ----------
+  const CHAR_ROW_H = 18;
+  const SUN_ROW_H = 32;
+  const THEME_ROW_H = 20;
+  const PANEL_GAP = 26;
+  const PANEL_TITLE_H = 18;
+  const MARGIN = { top: 30, right: 20, bottom: 36, left: 100 };
+
+  // ---------- catalog ----------
+  const SORT_DESC = (a, b) => b.total - a.total;
+  const chars = [...CATALOG.characters].sort(SORT_DESC);
+  const suns = [...CATALOG.suns].sort(SORT_DESC);
+  const themes = [...CATALOG.themes].sort(SORT_DESC);
+
+  const selected = new Map();
+  for (const c of chars) selected.set(c.name, c.tier !== "minor");
+  for (const s of suns) selected.set(s.name, true);
+  for (const t of themes) selected.set(t.name, true);
+
+  const entityByName = new Map();
+  for (const c of chars) entityByName.set(c.name, c);
+  for (const s of suns) entityByName.set(s.name, s);
+  for (const t of themes) entityByName.set(t.name, t);
+
+  // ---------- sidebar ----------
+  const sidebarGroups = document.getElementById("sidebar-groups");
+
+  function buildSwatch(ent) {
+    const ns = document.createElementNS(SVG_NS, "svg");
+    ns.setAttribute("class", "swatch");
+    ns.setAttribute("viewBox", "-10 -10 20 20");
+    let mark;
+    if (ent.kind === "character") {
+      mark = svg("path", { d: starPath(ent.starPoints, 8, 3.4), fill: ent.color });
+    } else if (ent.kind === "sun") {
+      mark = svg("circle", {
+        cx: 0, cy: 0,
+        r: Math.max(3, sunRadius(ent.apparentBrightness) * 0.7),
+        fill: ent.color,
+        stroke: "#333",
+        "stroke-width": 0.4,
+      });
+    } else {
+      mark = svg("circle", { cx: 0, cy: 0, r: 4, fill: ent.color });
+    }
+    ns.appendChild(mark);
+    return ns;
+  }
+
+  function buildGroup(label, items) {
+    const wrap = document.createElement("div");
+    wrap.className = "group";
+    const title = document.createElement("div");
+    title.className = "group-title";
+    const titleText = document.createElement("span");
+    titleText.textContent = label;
+    title.appendChild(titleText);
+    const actions = document.createElement("span");
+    actions.className = "group-actions";
+    const allBtn = document.createElement("button");
+    allBtn.textContent = "all";
+    const noneBtn = document.createElement("button");
+    noneBtn.textContent = "none";
+    actions.appendChild(allBtn);
+    actions.appendChild(noneBtn);
+    title.appendChild(actions);
+    wrap.appendChild(title);
+
+    const rows = [];
+    for (const ent of items) {
+      const row = document.createElement("label");
+      row.className = "entity-row" + (ent.tier === "minor" ? " tier-minor" : "");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = selected.get(ent.name);
+      cb.dataset.entity = ent.name;
+      cb.addEventListener("change", () => {
+        selected.set(ent.name, cb.checked);
+        updateVisibility();
+      });
+      row.appendChild(cb);
+      row.appendChild(buildSwatch(ent));
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = ent.name;
+      row.appendChild(name);
+      const count = document.createElement("span");
+      count.className = "count";
+      count.textContent = ent.total.toLocaleString();
+      row.appendChild(count);
+      wrap.appendChild(row);
+      rows.push(cb);
+    }
+    allBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      rows.forEach(cb => { cb.checked = true; selected.set(cb.dataset.entity, true); });
+      updateVisibility();
+    });
+    noneBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      rows.forEach(cb => { cb.checked = false; selected.set(cb.dataset.entity, false); });
+      updateVisibility();
+    });
+    sidebarGroups.appendChild(wrap);
+  }
+
+  buildGroup("Characters", chars);
+  buildGroup("Suns", suns);
+  buildGroup("Themes", themes);
+
+  // ---------- chart ----------
+  const chartEl = document.getElementById("chart");
+
+  function render() {
+    chartEl.replaceChildren();
+
+    const wrap = chartEl.parentElement;
+    const W = Math.max(700, wrap.clientWidth);
+    const plotW = W - MARGIN.left - MARGIN.right;
+
+    const charsH = PANEL_TITLE_H + chars.length * CHAR_ROW_H;
+    const sunsH = PANEL_TITLE_H + suns.length * SUN_ROW_H;
+    const themesH = PANEL_TITLE_H + themes.length * THEME_ROW_H;
+    const H = MARGIN.top + charsH + PANEL_GAP + sunsH + PANEL_GAP
+            + themesH + MARGIN.bottom;
+
+    chartEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    chartEl.setAttribute("width", W);
+    chartEl.setAttribute("height", H);
+
+    const xScale = o => MARGIN.left + (o / PARTS.totalChars) * plotW;
+
+    const charsTop = MARGIN.top + PANEL_TITLE_H;
+    const sunsTop = MARGIN.top + charsH + PANEL_GAP + PANEL_TITLE_H;
+    const themesTop = MARGIN.top + charsH + PANEL_GAP
+                    + sunsH + PANEL_GAP + PANEL_TITLE_H;
+
+    const yByEntity = new Map();
+    chars.forEach((c, i) => yByEntity.set(c.name, charsTop + i * CHAR_ROW_H + CHAR_ROW_H / 2));
+    suns.forEach((s, i) => yByEntity.set(s.name, sunsTop + i * SUN_ROW_H + SUN_ROW_H / 2));
+    themes.forEach((t, i) => yByEntity.set(t.name, themesTop + i * THEME_ROW_H + THEME_ROW_H / 2));
+
+    // panel titles
+    chartEl.appendChild(svg("text", {
+      x: MARGIN.left, y: MARGIN.top + 2, class: "panel-title",
+    }, [document.createTextNode("Characters")]));
+    chartEl.appendChild(svg("text", {
+      x: MARGIN.left, y: MARGIN.top + charsH + PANEL_GAP + 2, class: "panel-title",
+    }, [document.createTextNode("Suns")]));
+    chartEl.appendChild(svg("text", {
+      x: MARGIN.left, y: MARGIN.top + charsH + PANEL_GAP + sunsH + PANEL_GAP + 2,
+      class: "panel-title",
+    }, [document.createTextNode("Themes")]));
+
+    function addRowLabels(items, top, rowH) {
+      items.forEach((ent, i) => {
+        const y = top + i * rowH + rowH / 2;
+        const label = svg("text", {
+          x: MARGIN.left - 8, y,
+          class: "row-label" + (ent.tier === "minor" ? " tier-minor" : ""),
+          "text-anchor": "end",
+        });
+        label.textContent = ent.name;
+        chartEl.appendChild(label);
+        chartEl.appendChild(svg("line", {
+          x1: MARGIN.left, x2: MARGIN.left + plotW,
+          y1: y, y2: y, class: "row-rule",
+        }));
+      });
+    }
+    addRowLabels(chars, charsTop, CHAR_ROW_H);
+    addRowLabels(suns, sunsTop, SUN_ROW_H);
+    addRowLabels(themes, themesTop, THEME_ROW_H);
+
+    // part boundaries
+    const partLineTop = MARGIN.top;
+    const partLineBot = H - MARGIN.bottom + 4;
+    const boundaries = [
+      { x: PARTS.p1Start, label: "Twilight",  color: "var(--part-1)" },
+      { x: PARTS.p2Start, label: "Nightfall", color: "var(--part-2)" },
+      { x: PARTS.p3Start, label: "Daybreak",  color: "var(--part-3)" },
+    ];
+    for (const b of boundaries) {
+      const x = xScale(b.x);
+      chartEl.appendChild(svg("line", {
+        x1: x, x2: x, y1: partLineTop, y2: partLineBot, class: "part-line",
+      }));
+      const lab = svg("text", {
+        x: x + 4, y: MARGIN.top - 18, class: "part-label", fill: b.color,
+      });
+      lab.textContent = b.label;
+      chartEl.appendChild(lab);
+    }
+
+    // x axis
+    chartEl.appendChild(svg("line", {
+      x1: MARGIN.left, x2: MARGIN.left + plotW,
+      y1: partLineBot, y2: partLineBot, class: "axis-rule",
+    }));
+    const tickStep = 100000;
+    for (let t = 0; t <= PARTS.totalChars; t += tickStep) {
+      const x = xScale(t);
+      chartEl.appendChild(svg("line", {
+        x1: x, x2: x, y1: partLineBot, y2: partLineBot + 4, class: "axis-rule",
+      }));
+      const tk = svg("text", {
+        x, y: partLineBot + 16, class: "axis-tick",
+      });
+      tk.textContent = (t / 1000) + "k";
+      chartEl.appendChild(tk);
+    }
+
+    // mention marks per entity
+    const byEntity = new Map();
+    for (const m of MENTIONS) {
+      if (!byEntity.has(m.e)) byEntity.set(m.e, []);
+      byEntity.get(m.e).push(m);
+    }
+
+    for (const [name, ms] of byEntity) {
+      const ent = entityByName.get(name);
+      if (!ent) continue;
+      const g = svg("g", {
+        class: "entity-group",
+        "data-entity": name,
+        fill: ent.color,
+        stroke: "none",
+      });
+      if (ent.kind === "character") {
+        const d = starPath(ent.starPoints, CHAR_ROW_H * 0.42, CHAR_ROW_H * 0.18);
+        for (const m of ms) {
+          const x = xScale(m.o);
+          const y = yByEntity.get(name);
+          const el = svg("path", {
+            d,
+            transform: `translate(${x.toFixed(2)},${y.toFixed(2)})`,
+            class: "mention",
+          });
+          el.appendChild(svg("title", {}, [
+            document.createTextNode(`${name} · offset ${m.o.toLocaleString()} · ¶${m.g} · ${PARTS.names[m.p]}`)
+          ]));
+          g.appendChild(el);
+        }
+      } else if (ent.kind === "sun") {
+        const r = sunRadius(ent.apparentBrightness);
+        for (const m of ms) {
+          const x = xScale(m.o);
+          const y = yByEntity.get(name);
+          const el = svg("circle", {
+            cx: x, cy: y, r,
+            class: "mention",
+            stroke: "rgba(40,30,10,0.45)",
+            "stroke-width": 0.5,
+          });
+          el.appendChild(svg("title", {}, [
+            document.createTextNode(`${name} (brightness ${ent.apparentBrightness}) · offset ${m.o.toLocaleString()} · ${PARTS.names[m.p]}`)
+          ]));
+          g.appendChild(el);
+        }
+      } else if (ent.kind === "theme") {
+        for (const m of ms) {
+          const x = xScale(m.o);
+          const y = yByEntity.get(name);
+          const el = svg("circle", {
+            cx: x, cy: y, r: 2.6, class: "mention",
+          });
+          el.appendChild(svg("title", {}, [
+            document.createTextNode(`${name} · offset ${m.o.toLocaleString()} · ${PARTS.names[m.p]}`)
+          ]));
+          g.appendChild(el);
+        }
+      }
+      chartEl.appendChild(g);
+    }
+
+    updateVisibility();
+  }
+
+  function updateVisibility() {
+    const groups = chartEl.querySelectorAll(".entity-group");
+    groups.forEach(g => {
+      const name = g.getAttribute("data-entity");
+      const isSelected = selected.get(name);
+      g.style.opacity = isSelected
+        ? 1
+        : getComputedStyle(document.documentElement)
+            .getPropertyValue("--unselected-opacity").trim();
+    });
+  }
+
+  // Slider
+  const slider = document.getElementById("opacity-slider");
+  const sliderValue = document.getElementById("opacity-value");
+  function syncSlider() {
+    const v = slider.value / 100;
+    document.documentElement.style.setProperty("--unselected-opacity", v.toFixed(2));
+    sliderValue.textContent = v.toFixed(2);
+    updateVisibility();
+  }
+  slider.addEventListener("input", syncSlider);
+  syncSlider();
+
+  render();
+  let rt = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(render, 80);
+  });
+})();
+</script>
+</body>
+</html>

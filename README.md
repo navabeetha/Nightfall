@@ -4,16 +4,19 @@ Exploratory analysis of character and sun mentions in Isaac Asimov & Robert Silv
 
 ## Status
 
-Phase 1: setup & text intake. See `/Users/Neela/.claude/plans/build-a-portfolio-website-partitioned-yao.md` for the full plan.
+Slice 0 (exact-match extractor) and Slice 1 (SVG overview) are done, and chapter boundaries are in. Next: Slice 2, co-occurrence. Full plan: `~/.claude/plans/build-a-portfolio-website-partitioned-yao.md`.
 
 ## Layout
 
-- `analysis/` — Python pipeline and Jupyter notebook
+- `analysis/` — Python pipeline
   - `00_extract_text.py` — PDF → plain text (pymupdf with ocrmac fallback)
-  - `01_extract.py` — text → `mentions.json` (regex + fuzzy-match cleanup)
-  - `02_explore.ipynb` — exploratory notebook (the deliverable for this round)
-  - `data/` — gitignored raw inputs, plus committed derived metadata
-- `viz/` — Phase 4 placeholder
+  - `text_utils.py` — `clean_text()`: reflows PDF line-wrapping into paragraphs
+  - `chapters.py` — `load_book_text()`: clean text + chapter boundaries. **Every script should load the text through this**, so offsets agree
+  - `01_extract.py` — exact-match entity mentions → `data/mentions.json` + `data/chapters.json`
+  - `02_visualize.py` — bundles mentions + chapters + styling → `viz/data.js`
+  - `data/` — gitignored raw inputs, plus derived metadata
+    - `chapter_starts.txt` — first ~10 words of each of the 44 chapters, typed from the physical book. Only used to *locate* chapters (fuzzy match); the PDF text is canonical
+- `viz/slice1_overview.html` — hand-rolled SVG overview; open directly in a browser
 
 ## Run
 
@@ -22,11 +25,33 @@ cd analysis
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python 00_extract_text.py    # produces data/source.txt
-python 01_extract.py         # produces data/mentions.json
-jupyter lab                  # open 02_explore.ipynb
+python 00_extract_text.py    # produces data/source.txt (once)
+python chapters.py           # optional: print the 44 located chapters
+python 01_extract.py         # produces data/mentions.json + data/chapters.json
+python 02_visualize.py       # produces ../viz/data.js
+open ../viz/slice1_overview.html
 ```
 
-## Source materials
+## Known text quirks
 
-Raw PDF and the OCR'd text are kept locally and gitignored. Only derived metadata (`mentions.json`, `fuzzy_matches.csv`) is committed.
+- The PDF has no chapter numbers, and chapter openings aren't indented, so `clean_text()` alone glues 18 of them onto the previous paragraph. `chapters.py` splits them back out.
+- OCR misreads mean about 10 of 4,406 mentions are missed by exact matching (e.g. "Sheenin", "Fohimun", "Atbor"). Left as is for now.
+
+## Tests
+
+`cd analysis && pytest -q` runs `test_pipeline.py` (10 tests, under 1s):
+
+1. **Chapters:** there are 44, numbered 1–44 in order, and each starts a new paragraph.
+2. **Parts:** parts 1–3 start at chapters 1, 18 and 28.
+3. **Known answers:** renamed/absent names have 0 hits. Faro and Yimot share 27 paragraphs. There are 4,406 mentions, and each one's chapter is consistent with its part.
+4. **`split_at()` unit cases:** existing paragraph starts are left alone, and mid-paragraph starts get split.
+5. **Fuzzy tolerance:** typo'd anchors still find the right place, and nonsense anchors stop with a clear error.
+
+The book-based tests skip automatically when `data/source.txt` is absent (it is gitignored), so a fresh clone runs only the unit tests.
+
+## Source materials & provenance
+
+- **Physical copy owned:** Bantam edition, September 1991 (paperback). Text matches the PDF; page numbers differ.
+- **Digital working copy:** the analysis runs on a private digital copy of the 1990 Doubleday edition (`data/source.pdf` → `data/source.txt`). Both are gitignored and are never committed or published.
+- **What gets published:** only derived data — mention counts, positions, co-occurrence, and the chapter-start index (`data/chapter_starts.txt`, ~10-word anchors used to locate chapter boundaries, since the PDF text carries no chapter numbers). No running text, no long excerpts, no cover art.
+- Non-commercial, personal portfolio project.

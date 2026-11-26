@@ -103,12 +103,12 @@
   ],
 
   "suns": [
-    {"name": "Onos",  "canon_color": "warm yellow",   "role": "largest and brightest sun; the 'sun of day'",   "approx_mentions": 97},
-    {"name": "Dovim", "canon_color": "red-orange",    "role": "small dim red sun; the only sun in the sky at the moment of eclipse", "approx_mentions": 92},
-    {"name": "Tano",  "canon_color": "white",         "role": "one of a twin-pair (with Sitha)",                "approx_mentions": 42},
-    {"name": "Sitha", "canon_color": "white",         "role": "one of a twin-pair (with Tano)",                 "approx_mentions": 36},
-    {"name": "Trey",  "canon_color": "white",         "role": "one of a twin-pair (with Patru)",                "approx_mentions": 29},
-    {"name": "Patru", "canon_color": "white",         "role": "one of a twin-pair (with Trey)",                 "approx_mentions": 27}
+    {"name": "Onos",  "canon_color": "warm yellow",   "role": "largest and brightest sun; the 'sun of day'",   "approx_mentions": 97, "book_apparent_brightness": 100, "_brightness_source": "text: 'largest of them'; the dominant 'sun of day'"},
+    {"name": "Dovim", "canon_color": "red-orange",    "role": "small dim red sun; the only sun in the sky at the moment of eclipse", "approx_mentions": 92, "book_apparent_brightness": 8, "_brightness_source": "text: 'small', 'faint red light', 'tiny ruby', 'cool and feeble reddish'"},
+    {"name": "Tano",  "canon_color": "white",         "role": "one of a twin-pair (with Sitha)",                "approx_mentions": 42, "book_apparent_brightness": 22, "_brightness_source": "text: 'cold hard blue-white', 'distant location at the edge of the universe'"},
+    {"name": "Sitha", "canon_color": "white",         "role": "one of a twin-pair (with Tano)",                 "approx_mentions": 36, "book_apparent_brightness": 18, "_brightness_source": "text: paired with Tano; described together; mentioned slightly less"},
+    {"name": "Trey",  "canon_color": "white",         "role": "one of a twin-pair (with Patru)",                "approx_mentions": 29, "book_apparent_brightness": 30, "_brightness_source": "text: 'brilliant white points', 'burning brightly', 'casting harsh twin shadows'"},
+    {"name": "Patru", "canon_color": "white",         "role": "one of a twin-pair (with Trey)",                 "approx_mentions": 27, "book_apparent_brightness": 30, "_brightness_source": "text: paired with Trey; same descriptions"}
   ],
 
   "thematic_pairings": [

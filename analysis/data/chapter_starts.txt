@@ -1,0 +1,67 @@
+# Nightfall — chapter start anchors (filled by hand from the physical copy)
+#
+# WHY THIS FILE EXISTS: the PDF text has no chapter numbers, only the three
+# part titles. These anchors let the pipeline find each chapter boundary by
+# searching for its opening words in the cleaned text.
+#
+# FORMAT: one line per chapter
+#   chapter no. | first ~10 words, exactly as printed
+# - Copy words and punctuation as printed (quote marks are fine; the matcher
+#   normalises dashes and curly quotes).
+# - If a chapter opens with a very common phrase, add a few more words.
+# - Lines starting with # are ignored. Blank lines are ignored.
+#
+# Edition used (copyright page): Bantam edition / September 1991
+# Chapter counts — Part One: 17 (1–17)   Part Two: 10 (18–27)   Part Three: 17 (28–44)   Total: 44
+#   (numbering runs continuously across parts; all 44 anchors verified against
+#   the PDF text on 2026-11-26 — typing variants are fine, the PDF text is canonical)
+
+## PART ONE — TWILIGHT
+1 | It was a dazzling four-sun afternoon. Great golden Onos
+2 | Half a world away, one of Sheerin 501's Saro University
+3 | Harrim 682 was a big beefy man of about fifty
+4 | The great dome of the Saro University Observatory, rising majestically
+5 | Siferra paused only long enough to snatch a pick and a brush
+6 | Kelaritan said, "We've arranged everything for your inspection of the Tunnel of Mystery
+7 | Parking his motor scooter in the faculty lot just below the Observatory dome,
+8 | Theremon was at the Six Suns Club a little after nine. It was probably a good idea
+9 | Athor 77's eyes narrowed, and he scrutinised the little sheaf of printouts lying before him on his desk
+10 | The headquarters of the Apostles of Flame was a slender but magnificent tower of gleaming golden stone
+11 | The summer rainy season was in full spate the afternoon Sheerin 501 returned to Saro City.
+12 | This was Sierra 89's third day back at Saro University, and it hadn't stopped raining yet.
+13 | "Well, how did he take it?" Theremon asked. "Better than you expected he would, is my guess."
+14 | Athor 77 felt fatigue sweeping through him in shimmering waves.
+15 | Beenay said, "Am I to understand that the village was destroyed by fire
+16 | At this hour the Observatory was practically deserted.
+17 | "For the first time in my life," Athos said, "I find myself praying
+
+## PART TWO — NIGHTFALL
+18 | "You'd better be careful," Beenay said. He was beginning
+19 | Theremon had never really expected to find himself taking a stance hostile to the Observatory scientists.
+20 | Athor thrust out a belligerent lower lip and glared in rage at the man from the Chronicle.
+21 | Siferra crossed the room to Theremon's side and said quietly,
+22 | That had been three weeks ago. Fleeing angrily from Theremon now,
+23 | Sheerin led the way to the next room. There were softer chairs in there.
+24 | The main room was in an uproar. Everyone clustered around Faro and Yimot,
+25 | The tiny bit of encroaching blackness was perhaps the width of a fingernail,
+26 | The astronomer had interposed himself between the light and the pair in the corner.
+27 | They made their way down the clattering spiral staircase to the lower room.
+
+## PART THREE — DAYBREAK
+28 | The first thing of which Theremon became aware, after a
+29 | Sometimes cowardice has its advantages, Sheerin told himself,
+30 | The Darkness was still upon the world, the Stars were still flooding Kalgash
+31 | It was late afternoon, the third day since the eclipse. Beenay came limping
+32 | Theremon had never been much of an outdoorsman. He thought of himself
+33 | Theremon glanced to his left, into a clump of bushes with huge prickly
+34 | For three days-or perhaps it was four; the time went by like a blur
+35 | The morning was misty and cool. Thick swirls of fog blew through the ruined streets,
+36 | There were four suns in the sky: Onos, Dovim, Patru, Trey.
+37 | He was hurting in a hundred places. He wasn't at all sure how intact his bones were.
+38 | "Do you know the name of this neighbourhood?" Siferra asked.
+39 | Even after he had seen in the course of having come this far,
+40 | In a moment everything was changed. Beenay led Theremon and Siferra
+41 | At the boundary between Restoration Province and Six Suns
+42 | It was hard for Siferra to believe that she had actually managed to escape
+43 | Folimun said, "There's not really any need to glower at me like that,
+44 | They stepped from the tent. The early light of Onos was a pink glow on the eastern horizon.
