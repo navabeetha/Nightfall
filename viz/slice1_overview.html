@@ -2,9 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Nightfall — mention positions</title>
+<title>Nightfall Analysis</title>
+<script>
+  // Set the theme before first paint so the page never flashes light.
+  // Default is dark; a choice made with the header toggle is remembered.
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("nightfall-theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <style>
+  /* ---------- colour tokens: light (default values) ---------- */
   :root {
+    color-scheme: light;      /* native checkboxes, slider, scrollbars */
+    --divider: #8c8c8c;       /* thick part / start / end lines */
+    --chapter-line: #d6d6d6;
+    --sun-stroke: rgba(40, 30, 10, 0.45);
+    --swatch-stroke: #333;
+    --hover-stroke: #000;
     --bg: #fafafa;
     --panel-bg: #ffffff;
     --ink: #222;
@@ -15,10 +31,47 @@
     --part-1: #4f8fd9;
     --part-2: #e89236;
     --part-3: #9a6bcf;
+    /* light tints of the part colours, for the part-name bands */
+    --part-1-bg: #e4eefa;
+    --part-2-bg: #fcefe1;
+    --part-3-bg: #efe8f8;
     --unselected-opacity: 0.2;
   }
 
+  /* ---------- colour tokens: dark ---------- */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121318;
+    --panel-bg: #1a1c22;
+    --ink: #e4e4e7;
+    --ink-soft: #9a9ca4;
+    --rule: #2e3039;
+    --rule-soft: #23252c;
+    --part-line: #555;
+    --divider: #73757e;
+    --chapter-line: #30323a;
+    --sun-stroke: rgba(0, 0, 0, 0.55);
+    --swatch-stroke: #111;
+    --hover-stroke: #fff;
+    --part-1: #6fa8ee;
+    --part-2: #f0a35a;
+    --part-3: #b68be4;
+    --part-1-bg: #1d2a3b;
+    --part-2-bg: #3a2b1b;
+    --part-3-bg: #2c2340;
+  }
+  /* Entity colours that vanish on a dark background get a lighter shade.
+     CSS beats the SVG fill attribute, so the data file stays unchanged. */
+  :root[data-theme="dark"] [data-entity="Darkness"],
+  :root[data-theme="dark"] [data-entity="Darkness"] > * { fill: #8577c9; }
+  :root[data-theme="dark"] [data-entity="Athor"],
+  :root[data-theme="dark"] [data-entity="Athor"] > *    { fill: #9a9ab8; }
+  :root[data-theme="dark"] [data-entity="Mondior"],
+  :root[data-theme="dark"] [data-entity="Mondior"] > *  { fill: #a46fd0; }
+
   * { box-sizing: border-box; }
+  /* No rubber-band bounce when scrolling past the top/bottom (macOS). */
+  html, body { overscroll-behavior: none; }
   html, body {
     margin: 0;
     background: var(--bg);
@@ -27,9 +80,72 @@
           "Helvetica Neue", sans-serif;
   }
 
+  /* ---------- page header ---------- */
+  :root { --header-h: 52px; }
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px 0 18px;
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .page-header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .about-btn {
+    font: inherit;
+    font-size: 12px;
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+  .about-btn:hover { background: var(--rule-soft); }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 5px 8px;
+  }
+  .icon-btn svg { width: 16px; height: 16px; display: block; }
+
+  /* ---------- About modal (native <dialog>) ---------- */
+  dialog.about {
+    width: min(560px, calc(100vw - 32px));
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 22px 24px 18px;
+    color: var(--ink);
+    background: var(--panel-bg);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  }
+  dialog.about::backdrop { background: rgba(20, 20, 30, 0.35); }
+  dialog.about h2 { font-size: 16px; margin: 0 0 10px; font-weight: 600; }
+  dialog.about h3 {
+    font-size: 11px; margin: 16px 0 4px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
+  }
+  dialog.about p, dialog.about li { font-size: 12.5px; line-height: 1.5; margin: 0 0 6px; }
+  dialog.about ul { margin: 0; padding-left: 18px; }
+  dialog.about .close {
+    position: absolute; top: 10px; right: 12px;
+    background: none; border: none; font-size: 20px; line-height: 1;
+    color: var(--ink-soft); cursor: pointer; padding: 4px;
+  }
+  dialog.about .close:hover { color: var(--ink); }
+
   .app {
     display: flex;
-    min-height: 100vh;
+    min-height: calc(100vh - var(--header-h));
   }
 
   /* ---------- sidebar ---------- */
@@ -41,19 +157,14 @@
     padding: 18px 14px 16px 18px;
     overflow-y: auto;
     position: sticky;
-    top: 0;
-    height: 100vh;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
   }
-  .sidebar h1 {
+  .sidebar h2 {
     font-size: 14px;
     margin: 0 0 4px 0;
     font-weight: 600;
     letter-spacing: 0.01em;
-  }
-  .sidebar .subtitle {
-    color: var(--ink-soft);
-    font-size: 11px;
-    margin-bottom: 14px;
   }
 
   .group { margin-top: 14px; }
@@ -150,6 +261,13 @@
     border-radius: 6px;
     padding: 18px 16px 14px 16px;
   }
+  .chart-title {               /* sits above its card, not inside it */
+    font-size: 13px;
+    font-weight: 600;
+    margin: 22px 0 8px 2px;
+  }
+  .chart-block:first-of-type .chart-title { margin-top: 4px; }
+  .chart-block[hidden] { display: none; }
 
   svg.chart {
     display: block;
@@ -173,10 +291,15 @@
     stroke: var(--rule-soft);
     stroke-width: 1;
   }
-  svg.chart .part-line {
-    stroke: var(--part-line);
-    stroke-width: 1;
-    stroke-dasharray: 3 4;
+  svg.chart .part-line {           /* part boundaries + start/end of book */
+    stroke: var(--divider);
+    stroke-width: 2.5;
+  }
+  svg.chart .part-band-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
   }
   svg.chart .part-label {
     font-size: 11px;
@@ -192,39 +315,162 @@
     stroke: var(--rule);
     stroke-width: 1;
   }
+  svg.chart .chapter-line {
+    stroke: var(--chapter-line);
+    stroke-width: 1;
+  }
+  svg.chart .chapter-label {
+    font-size: 9px;
+    fill: var(--ink-soft);
+    text-anchor: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  svg.chart .column-bg { fill: var(--rule-soft); }
+  svg.chart .axis-title {
+    font-size: 10px;
+    fill: var(--ink-soft);
+  }
   svg.chart .entity-group { transition: opacity 140ms ease; }
+
+  /* ---------- tabs ---------- */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tabs button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 6px 12px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+  .tab-panel[hidden] { display: none; }
+  /* The chapters view can be wider than the window on small screens. */
+  .chart-wrap.scroll-x { overflow-x: auto; }
   svg.chart .mention:hover {
-    stroke: #000;
+    stroke: var(--hover-stroke);
     stroke-width: 0.8;
   }
 </style>
 </head>
 <body>
+<header class="page-header">
+  <h1>Nightfall Analysis</h1>
+  <div class="header-actions">
+    <!-- Shows the mode you'd switch TO: a sun while dark, a moon while light. -->
+    <button class="about-btn icon-btn" id="theme-toggle" type="button"></button>
+    <button class="about-btn" id="about-open" type="button">About</button>
+  </div>
+</header>
+
+<!-- About: project/method notes, opened from the header. Native <dialog>
+     gives Esc-to-close and focus handling for free. -->
+<dialog class="about" id="about">
+  <button class="close" id="about-close" type="button" aria-label="Close">×</button>
+  <h2>About this analysis</h2>
+  <p>
+    Where characters, suns and themes are mentioned across <em>Nightfall</em>
+    (Isaac Asimov &amp; Robert Silverberg, 1990).
+  </p>
+  <h3>Method</h3>
+  <ul>
+    <li>Slice 1a/1b/1c · exact-match extraction: each mark is one exact,
+        case-sensitive match of an entity's name or alias in the cleaned text.</li>
+    <li>Chapter boundaries come from the opening words of each chapter,
+        checked against a physical copy (Bantam, 1991).</li>
+    <li>A few OCR misreads (about 10 of 4,406 mentions) aren't counted.
+        Front-matter mentions (title page, epigraphs) are left out of the charts.</li>
+  </ul>
+  <h3>Reading the charts</h3>
+  <ul>
+    <li>Characters are stars, each with its own point count. Suns are circles
+        sized by how bright the book describes them.</li>
+    <li>Filters on the left apply to both tabs. On the Overview only ticked
+        entities get a row. On the Chapters tab the slider sets how visible
+        unticked ones stay; at 0 (the default) only the selection shows.</li>
+    <li>Major characters are listed in a fixed reading order; minor
+        characters are sorted by number of mentions and start unticked.</li>
+  </ul>
+  <h3>Source</h3>
+  <p>
+    Analysis runs on a private digital copy that is never published. Only
+    derived data (positions and counts) appears here.
+  </p>
+</dialog>
+
 <div class="app">
   <aside class="sidebar">
-    <h1>Nightfall mentions</h1>
-    <div class="subtitle">Slice 1a/1b/1c · exact-match extraction</div>
+    <h2>Filters</h2>
     <div id="sidebar-groups"></div>
     <div class="slider-block">
       <label>
-        Unselected opacity
-        <span class="value" id="opacity-value">0.20</span>
+        Unselected opacity · chapters tab
+        <span class="value" id="opacity-value">0.00</span>
       </label>
       <input type="range" id="opacity-slider"
-             min="0" max="100" value="20" step="1">
+             min="0" max="100" value="0" step="1">
     </div>
   </aside>
   <main class="main">
-    <h2>Nightfall — mention positions across the novel</h2>
-    <div class="lede">
-      Each mark is one exact-match mention in the cleaned text.
-      Toggle entities on the left; the slider controls how visible the
-      unselected ones stay. Suns sized by apparent brightness in-book;
-      characters drawn as stars with varying point counts.
+    <!-- Tabs share the sidebar filters. The active tab is kept in the URL
+         hash (#overview / #chapters), so a reload stays on the same tab. -->
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-tab="chapters" aria-selected="false">Chapters</button>
     </div>
-    <div class="chart-wrap">
-      <svg class="chart" id="chart"></svg>
-    </div>
+
+    <section class="tab-panel" id="panel-overview">
+      <h2>Mention positions across the novel</h2>
+      <div class="lede">
+        Each mark is one exact-match mention in the cleaned text, with chapter
+        numbers along the top. Only ticked entities get a row, so use the
+        filters on the left to choose what to compare. Suns sized by apparent
+        brightness in-book; characters drawn as stars with varying point counts.
+      </div>
+      <div class="chart-block" id="block-characters">
+        <h3 class="chart-title">Characters</h3>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart-characters"></svg>
+        </div>
+      </div>
+      <div class="chart-block" id="block-suns">
+        <h3 class="chart-title">Suns</h3>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart-suns"></svg>
+        </div>
+      </div>
+      <div class="chart-block" id="block-themes">
+        <h3 class="chart-title">Themes</h3>
+        <div class="chart-wrap">
+          <svg class="chart" id="chart-themes"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-chapters" hidden>
+      <h2>Chapter by chapter</h2>
+      <div class="lede">
+        One column per chapter, read top to bottom; column height is the
+        chapter's length in words. Within each column, characters are on the
+        left, suns in the middle and themes on the right. Selected entities
+        are drawn on top, so tick one and drop the slider to 0 to follow it
+        through the book.
+      </div>
+      <div class="chart-wrap scroll-x">
+        <svg class="chart" id="chart-chapters"></svg>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -258,21 +504,34 @@
   }
 
   // ---------- layout ----------
-  const CHAR_ROW_H = 18;
-  const SUN_ROW_H = 32;
-  const THEME_ROW_H = 20;
-  const PANEL_GAP = 26;
-  const PANEL_TITLE_H = 18;
-  const MARGIN = { top: 30, right: 20, bottom: 36, left: 100 };
+  const CHAR_ROW_H = 26;
+  const SUN_ROW_H = 40;
+  const THEME_ROW_H = 28;
+  const STAR_SIZE_H = 18;   // stars are sized as if rows were 18px, so extra row height = extra air, not bigger stars
+    const MARGIN = { top: 62, right: 20, bottom: 10, left: 100 };   // overview charts; top holds part names + chapter numbers
 
   // ---------- catalog ----------
   const SORT_DESC = (a, b) => b.total - a.total;
-  const chars = [...CATALOG.characters].sort(SORT_DESC);
+
+  // Major characters, in Neela's chosen order (a reading of the book, not
+  // a count ranking). Every other character is minor, sorted by mentions.
+  // This overrides characters.json's primary/secondary/minor tiers for the viz.
+  const MAJOR_ORDER = ["Siferra", "Theremon", "Sheerin", "Beenay", "Mondior",
+                       "Folimun", "Athor", "Faro", "Yimot"];
+  const majors = MAJOR_ORDER
+    .map(n => CATALOG.characters.find(c => c.name === n))
+    .filter(Boolean)
+    .map(c => ({ ...c, tier: "major" }));
+  const minors = CATALOG.characters
+    .filter(c => !MAJOR_ORDER.includes(c.name))
+    .sort(SORT_DESC)
+    .map(c => ({ ...c, tier: "minor" }));
+  const chars = [...majors, ...minors];
   const suns = [...CATALOG.suns].sort(SORT_DESC);
   const themes = [...CATALOG.themes].sort(SORT_DESC);
 
   const selected = new Map();
-  for (const c of chars) selected.set(c.name, c.tier !== "minor");
+  for (const c of chars) selected.set(c.name, c.tier === "major");   // minors start off
   for (const s of suns) selected.set(s.name, true);
   for (const t of themes) selected.set(t.name, true);
 
@@ -287,6 +546,7 @@
   function buildSwatch(ent) {
     const ns = document.createElementNS(SVG_NS, "svg");
     ns.setAttribute("class", "swatch");
+    ns.setAttribute("data-entity", ent.name);   // lets dark-mode colour overrides reach swatches
     ns.setAttribute("viewBox", "-10 -10 20 20");
     let mark;
     if (ent.kind === "character") {
@@ -296,7 +556,7 @@
         cx: 0, cy: 0,
         r: Math.max(3, sunRadius(ent.apparentBrightness) * 0.7),
         fill: ent.color,
-        stroke: "#333",
+        stroke: "var(--swatch-stroke)",
         "stroke-width": 0.4,
       });
     } else {
@@ -309,6 +569,7 @@
   function buildGroup(label, items) {
     const wrap = document.createElement("div");
     wrap.className = "group";
+    wrap.dataset.group = label.toLowerCase();
     const title = document.createElement("div");
     title.className = "group-title";
     const titleText = document.createElement("span");
@@ -335,7 +596,7 @@
       cb.dataset.entity = ent.name;
       cb.addEventListener("change", () => {
         selected.set(ent.name, cb.checked);
-        updateVisibility();
+        onSelectionChange();
       });
       row.appendChild(cb);
       row.appendChild(buildSwatch(ent));
@@ -353,199 +614,399 @@
     allBtn.addEventListener("click", (e) => {
       e.preventDefault();
       rows.forEach(cb => { cb.checked = true; selected.set(cb.dataset.entity, true); });
-      updateVisibility();
+      onSelectionChange();
     });
     noneBtn.addEventListener("click", (e) => {
       e.preventDefault();
       rows.forEach(cb => { cb.checked = false; selected.set(cb.dataset.entity, false); });
-      updateVisibility();
+      onSelectionChange();
     });
     sidebarGroups.appendChild(wrap);
   }
 
-  buildGroup("Characters", chars);
+  buildGroup("Major characters", majors);
+  buildGroup("Minor characters", minors);
   buildGroup("Suns", suns);
   buildGroup("Themes", themes);
 
-  // ---------- chart ----------
-  const chartEl = document.getElementById("chart");
+  // ---------- overview tab: three separate charts ----------
+  // Characters, suns and themes each get their own SVG (and card), sharing
+  // the same x scale so marks line up vertically between the three.
+  // Only TICKED entities get a row; unticked ones are removed, not faded.
+  // A chart with nothing ticked is hidden along with its title.
+  const OVERVIEW_PANELS = [
+    { id: "chart-characters", block: "block-characters", items: chars,  rowH: CHAR_ROW_H },
+    { id: "chart-suns",       block: "block-suns",       items: suns,   rowH: SUN_ROW_H },
+    { id: "chart-themes",     block: "block-themes",     items: themes, rowH: THEME_ROW_H },
+  ];
+
+  function onSelectionChange() {
+    // Overview rows depend on the selection, so it re-lays out; the
+    // chapters view keeps fixed lanes and only re-fades.
+    if (activeTab === "overview") render(); else updateVisibility();
+  }
+
+  // Mentions grouped by entity, computed once.
+  const mentionsByEntity = new Map();
+  for (const m of MENTIONS) {
+    if (!mentionsByEntity.has(m.e)) mentionsByEntity.set(m.e, []);
+    mentionsByEntity.get(m.e).push(m);
+  }
 
   function render() {
-    chartEl.replaceChildren();
-
-    const wrap = chartEl.parentElement;
-    const W = Math.max(700, wrap.clientWidth);
-    const plotW = W - MARGIN.left - MARGIN.right;
-
-    const charsH = PANEL_TITLE_H + chars.length * CHAR_ROW_H;
-    const sunsH = PANEL_TITLE_H + suns.length * SUN_ROW_H;
-    const themesH = PANEL_TITLE_H + themes.length * THEME_ROW_H;
-    const H = MARGIN.top + charsH + PANEL_GAP + sunsH + PANEL_GAP
-            + themesH + MARGIN.bottom;
-
-    chartEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    chartEl.setAttribute("width", W);
-    chartEl.setAttribute("height", H);
-
-    const xScale = o => MARGIN.left + (o / PARTS.totalChars) * plotW;
-
-    const charsTop = MARGIN.top + PANEL_TITLE_H;
-    const sunsTop = MARGIN.top + charsH + PANEL_GAP + PANEL_TITLE_H;
-    const themesTop = MARGIN.top + charsH + PANEL_GAP
-                    + sunsH + PANEL_GAP + PANEL_TITLE_H;
-
-    const yByEntity = new Map();
-    chars.forEach((c, i) => yByEntity.set(c.name, charsTop + i * CHAR_ROW_H + CHAR_ROW_H / 2));
-    suns.forEach((s, i) => yByEntity.set(s.name, sunsTop + i * SUN_ROW_H + SUN_ROW_H / 2));
-    themes.forEach((t, i) => yByEntity.set(t.name, themesTop + i * THEME_ROW_H + THEME_ROW_H / 2));
-
-    // panel titles
-    chartEl.appendChild(svg("text", {
-      x: MARGIN.left, y: MARGIN.top + 2, class: "panel-title",
-    }, [document.createTextNode("Characters")]));
-    chartEl.appendChild(svg("text", {
-      x: MARGIN.left, y: MARGIN.top + charsH + PANEL_GAP + 2, class: "panel-title",
-    }, [document.createTextNode("Suns")]));
-    chartEl.appendChild(svg("text", {
-      x: MARGIN.left, y: MARGIN.top + charsH + PANEL_GAP + sunsH + PANEL_GAP + 2,
-      class: "panel-title",
-    }, [document.createTextNode("Themes")]));
-
-    function addRowLabels(items, top, rowH) {
-      items.forEach((ent, i) => {
-        const y = top + i * rowH + rowH / 2;
-        const label = svg("text", {
-          x: MARGIN.left - 8, y,
-          class: "row-label" + (ent.tier === "minor" ? " tier-minor" : ""),
-          "text-anchor": "end",
-        });
-        label.textContent = ent.name;
-        chartEl.appendChild(label);
-        chartEl.appendChild(svg("line", {
-          x1: MARGIN.left, x2: MARGIN.left + plotW,
-          y1: y, y2: y, class: "row-rule",
-        }));
-      });
+    for (const panel of OVERVIEW_PANELS) {
+      const shown = panel.items.filter(e => selected.get(e.name));
+      document.getElementById(panel.block).hidden = shown.length === 0;
+      if (shown.length) renderPanel({ ...panel, items: shown });
     }
-    addRowLabels(chars, charsTop, CHAR_ROW_H);
-    addRowLabels(suns, sunsTop, SUN_ROW_H);
-    addRowLabels(themes, themesTop, THEME_ROW_H);
+    updateVisibility();
+  }
 
-    // part boundaries
-    const partLineTop = MARGIN.top;
-    const partLineBot = H - MARGIN.bottom + 4;
-    const boundaries = [
-      { x: PARTS.p1Start, label: "Twilight",  color: "var(--part-1)" },
-      { x: PARTS.p2Start, label: "Nightfall", color: "var(--part-2)" },
-      { x: PARTS.p3Start, label: "Daybreak",  color: "var(--part-3)" },
-    ];
-    for (const b of boundaries) {
-      const x = xScale(b.x);
-      chartEl.appendChild(svg("line", {
-        x1: x, x2: x, y1: partLineTop, y2: partLineBot, class: "part-line",
+  function renderPanel({ id, items, rowH }) {
+    const el = document.getElementById(id);
+    el.replaceChildren();
+
+    const W = Math.max(700, el.parentElement.clientWidth - 32);
+    const plotW = W - MARGIN.left - MARGIN.right;
+    const rowsTop = MARGIN.top;
+    const rowsBot = rowsTop + items.length * rowH;
+    const H = rowsBot + MARGIN.bottom;
+
+    el.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    el.setAttribute("width", W);
+    el.setAttribute("height", H);
+
+    // x runs from the first word of chapter 1 to the end of the book, so the
+    // left and right edges are the book's start and end. The 8 front-matter
+    // mentions (title page / epigraphs) fall before that and aren't drawn.
+    const x0 = PARTS.p1Start, x1 = PARTS.totalChars;
+    const xScale = o => MARGIN.left + ((o - x0) / (x1 - x0)) * plotW;
+    const yOf = i => rowsTop + i * rowH + rowH / 2;
+
+    // Chapter starts: thin solid lines, drawn first so they sit under
+    // everything. (Chapters 1, 18 and 28 get the thick part line instead.)
+    const partStarts = new Set([PARTS.p1Start, PARTS.p2Start, PARTS.p3Start]);
+    for (const c of CHAPTERS) {
+      if (partStarts.has(c.o)) continue;
+      const x = xScale(c.o);
+      el.appendChild(svg("line", {
+        x1: x, x2: x, y1: rowsTop, y2: rowsBot, class: "chapter-line",
+      }));
+    }
+
+    // Row labels + guide rules. Sun circles can be ~12px wide at the very
+    // first word, so sun labels sit further left to stay clear of them.
+    const labelPad = items[0] && items[0].kind === "sun" ? 18 : 8;
+    items.forEach((ent, i) => {
+      const y = yOf(i);
+      const label = svg("text", {
+        x: MARGIN.left - labelPad, y, "text-anchor": "end",
+        class: "row-label" + (ent.tier === "minor" ? " tier-minor" : ""),
+      });
+      label.textContent = ent.name;
+      el.appendChild(label);
+      el.appendChild(svg("line", {
+        x1: MARGIN.left, x2: MARGIN.left + plotW, y1: y, y2: y, class: "row-rule",
+      }));
+    });
+
+    // Thick solid dividers: start of book, each part, end of book.
+    // Same height as the chapter lines (the rows only).
+    for (const o of [PARTS.p1Start, PARTS.p2Start, PARTS.p3Start, PARTS.totalChars]) {
+      const x = xScale(o);
+      el.appendChild(svg("line", {
+        x1: x, x2: x, y1: rowsTop, y2: rowsBot, class: "part-line",
+      }));
+    }
+
+    // Part-name bands: a tinted bar spanning each part, above the chapter
+    // numbers, with the name centred in the part's colour.
+    const BAND_H = 18, bandY = rowsTop - 50;
+    for (const [from, to, name, n] of [
+      [PARTS.p1Start, PARTS.p2Start,    "Twilight",  1],
+      [PARTS.p2Start, PARTS.p3Start,    "Nightfall", 2],
+      [PARTS.p3Start, PARTS.totalChars, "Daybreak",  3],
+    ]) {
+      const bx0 = xScale(from), bx1 = xScale(to);
+      el.appendChild(svg("rect", {
+        x: bx0 + 1, y: bandY, width: bx1 - bx0 - 2, height: BAND_H, rx: 3,
+        fill: `var(--part-${n}-bg)`,
       }));
       const lab = svg("text", {
-        x: x + 4, y: MARGIN.top - 18, class: "part-label", fill: b.color,
+        x: (bx0 + bx1) / 2, y: bandY + BAND_H / 2,
+        class: "part-band-label", fill: `var(--part-${n})`,
       });
-      lab.textContent = b.label;
-      chartEl.appendChild(lab);
+      lab.textContent = name;
+      el.appendChild(lab);
     }
 
-    // x axis
-    chartEl.appendChild(svg("line", {
-      x1: MARGIN.left, x2: MARGIN.left + plotW,
-      y1: partLineBot, y2: partLineBot, class: "axis-rule",
-    }));
-    const tickStep = 100000;
-    for (let t = 0; t <= PARTS.totalChars; t += tickStep) {
-      const x = xScale(t);
-      chartEl.appendChild(svg("line", {
-        x1: x, x2: x, y1: partLineBot, y2: partLineBot + 4, class: "axis-rule",
+    // Chapter numbers along the top, centred in each chapter's span. Some
+    // chapters are only ~8px wide, so odd/even labels alternate rows.
+    CHAPTERS.forEach((c, i) => {
+      const end = i + 1 < CHAPTERS.length ? CHAPTERS[i + 1].o : PARTS.totalChars;
+      const lab = svg("text", {
+        x: (xScale(c.o) + xScale(end)) / 2, y: rowsTop - (i % 2 === 0 ? 14 : 4),
+        class: "chapter-label",
+      });
+      lab.textContent = c.n;
+      el.appendChild(lab);
+    });
+
+    // Mention marks, one <g> per entity (the filters fade whole groups).
+    items.forEach((ent, i) => {
+      const ms = mentionsByEntity.get(ent.name) || [];
+      const y = yOf(i);
+      const g = svg("g", {
+        class: "entity-group", "data-entity": ent.name, fill: ent.color, stroke: "none",
+      });
+      const d = ent.kind === "character"
+        ? starPath(ent.starPoints, STAR_SIZE_H * 0.42, STAR_SIZE_H * 0.18) : null;
+      const r = ent.kind === "sun" ? sunRadius(ent.apparentBrightness) : 2.6;
+      for (const m of ms) {
+        if (!m.c) continue;            // front matter: left of the chart
+        const x = xScale(m.o);
+        const where = `chapter ${m.c || "—"} · ${PARTS.names[m.p]}`;
+        let mark, tip;
+        if (ent.kind === "character") {
+          mark = svg("path", { d, class: "mention",
+            transform: `translate(${x.toFixed(2)},${y.toFixed(2)})` });
+          tip = `${ent.name} · ${where} · ¶${m.g}`;
+        } else if (ent.kind === "sun") {
+          mark = svg("circle", { cx: x, cy: y, r, class: "mention",
+            stroke: "var(--sun-stroke)", "stroke-width": 0.5 });
+          tip = `${ent.name} (brightness ${ent.apparentBrightness}) · ${where}`;
+        } else {
+          mark = svg("circle", { cx: x, cy: y, r, class: "mention" });
+          tip = `${ent.name} · ${where}`;
+        }
+        mark.appendChild(svg("title", {}, [document.createTextNode(tip)]));
+        g.appendChild(mark);
+      }
+      el.appendChild(g);
+    });
+  }
+
+  // ---------- chapters tab: one column per chapter ----------
+  const chapEl = document.getElementById("chart-chapters");
+  const CH_MARGIN = { top: 48, right: 12, bottom: 10, left: 52 };   // top holds part bands + chapter numbers
+  const COL_GAP = 4;      // between chapters
+  const PART_GAP = 0;     // parts sit flush; thick dividers mark the change (as on the overview)
+  const MIN_COL_W = 16;   // below this the wrap scrolls sideways
+
+  function renderChapters() {
+    chapEl.replaceChildren();
+    const wrap = chapEl.parentElement;
+    const availW = Math.max(700, wrap.clientWidth - 32);
+    const nGaps = CHAPTERS.length - 1;
+    const colW = Math.max(MIN_COL_W,
+      (availW - CH_MARGIN.left - CH_MARGIN.right - nGaps * COL_GAP - 2 * PART_GAP)
+        / CHAPTERS.length);
+    const W = CH_MARGIN.left + CH_MARGIN.right
+            + CHAPTERS.length * colW + nGaps * COL_GAP + 2 * PART_GAP;
+
+    // One shared vertical scale: the longest chapter fills the plot height.
+    const maxWords = Math.max(...CHAPTERS.map(c => c.words));
+    // Fit the whole chart in the window: whatever height is left below the
+    // chart's top edge (header, tabs and intro text above it), minus the
+    // chart's own margins and the card/page padding underneath.
+    const chartTop = chapEl.getBoundingClientRect().top + window.scrollY;
+    const plotH = Math.max(280, window.innerHeight - chartTop
+                           - CH_MARGIN.top - CH_MARGIN.bottom - 48);
+    const yScale = w => CH_MARGIN.top + (w / maxWords) * plotH;
+    const H = CH_MARGIN.top + plotH + CH_MARGIN.bottom;
+
+    chapEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    chapEl.setAttribute("width", W);
+    chapEl.setAttribute("height", H);
+
+    // Column x positions, with extra gaps where a new part starts.
+    const colX = new Map();
+    let x = CH_MARGIN.left;
+    CHAPTERS.forEach((c, i) => {
+      if (i > 0 && c.p !== CHAPTERS[i - 1].p) x += PART_GAP;
+      colX.set(c.n, x);
+      x += colW + COL_GAP;
+    });
+
+    // y axis: words into chapter.
+    for (let w = 0; w <= maxWords; w += 1000) {
+      const y = yScale(w);
+      chapEl.appendChild(svg("line", {
+        x1: CH_MARGIN.left - 4, x2: CH_MARGIN.left - 8, y1: y, y2: y, class: "axis-rule",
       }));
-      const tk = svg("text", {
-        x, y: partLineBot + 16, class: "axis-tick",
+      const t = svg("text", {
+        x: CH_MARGIN.left - 10, y: y + 3, class: "axis-tick", "text-anchor": "end",
       });
-      tk.textContent = (t / 1000) + "k";
-      chartEl.appendChild(tk);
+      t.textContent = w === 0 ? "0" : `${w / 1000}k`;
+      chapEl.appendChild(t);
+    }
+    const yTitle = svg("text", {
+      class: "axis-title",
+      transform: `translate(12, ${CH_MARGIN.top + plotH / 2}) rotate(-90)`,
+      "text-anchor": "middle",
+    });
+    yTitle.textContent = "words into chapter";
+    chapEl.appendChild(yTitle);
+
+    // Part edges sit in the middle of the gap before a part's first column
+    // (and after the last column, for the end of the book).
+    const lastN = CHAPTERS[CHAPTERS.length - 1].n;
+    const partEdge = p => colX.get(CHAPTERS.find(c => c.p === p).n) - COL_GAP / 2;
+    const bookEnd = colX.get(lastN) + colW + COL_GAP / 2;
+    const edges = { 1: partEdge(1), 2: partEdge(2), 3: partEdge(3), 4: bookEnd };
+
+    // Part-name bands, same style as the overview: tinted bar spanning the
+    // part's columns, name centred in the part colour.
+    const BAND_H = 18, bandY = CH_MARGIN.top - 42;
+    for (const [p, name] of [[1, "Twilight"], [2, "Nightfall"], [3, "Daybreak"]]) {
+      const bx0 = edges[p], bx1 = edges[p + 1];
+      chapEl.appendChild(svg("rect", {
+        x: bx0 + 1, y: bandY, width: bx1 - bx0 - 2, height: BAND_H, rx: 3,
+        fill: `var(--part-${p}-bg)`,
+      }));
+      const lab = svg("text", {
+        x: (bx0 + bx1) / 2, y: bandY + BAND_H / 2,
+        class: "part-band-label", fill: `var(--part-${p})`,
+      });
+      lab.textContent = name;
+      chapEl.appendChild(lab);
     }
 
-    // mention marks per entity
+    // Column backgrounds (height = chapter length) + chapter numbers.
+    for (const c of CHAPTERS) {
+      const cx = colX.get(c.n);
+      chapEl.appendChild(svg("rect", {
+        x: cx, y: CH_MARGIN.top, width: colW, height: yScale(c.words) - CH_MARGIN.top,
+        class: "column-bg",
+      }));
+      const lab = svg("text", {
+        x: cx + colW / 2, y: CH_MARGIN.top - 8, class: "chapter-label",
+      });
+      lab.textContent = c.n;
+      chapEl.appendChild(lab);
+    }
+
+    // Thick solid dividers at the book's start, each part, and the end,
+    // spanning the plot height (like the overview's).
+    for (const x of Object.values(edges)) {
+      chapEl.appendChild(svg("line", {
+        x1: x, x2: x, y1: CH_MARGIN.top, y2: CH_MARGIN.top + plotH, class: "part-line",
+      }));
+    }
+
+    // Within a column: characters on the left, suns in the middle, themes on
+    // the right. Each entity has a fixed sub-position so it lines up from
+    // column to column.
+    const laneX = new Map();
+    const spread = (items, from, to) => items.forEach((e, i) =>
+      laneX.set(e.name, items.length === 1 ? (from + to) / 2
+        : from + (i / (items.length - 1)) * (to - from)));
+    spread(chars,  0.14, 0.48);
+    spread(suns,   0.58, 0.74);
+    spread(themes, 0.83, 0.93);
+
+    const wordsOf = new Map(CHAPTERS.map(c => [c.n, c.words]));
+    const starR = Math.min(5, colW * 0.24);
     const byEntity = new Map();
     for (const m of MENTIONS) {
+      if (!m.c) continue;   // front matter: not in any chapter
       if (!byEntity.has(m.e)) byEntity.set(m.e, []);
       byEntity.get(m.e).push(m);
     }
-
-    for (const [name, ms] of byEntity) {
-      const ent = entityByName.get(name);
-      if (!ent) continue;
+    for (const ent of [...chars, ...suns, ...themes]) {
+      const ms = byEntity.get(ent.name);
+      if (!ms) continue;
       const g = svg("g", {
-        class: "entity-group",
-        "data-entity": name,
-        fill: ent.color,
-        stroke: "none",
+        class: "entity-group", "data-entity": ent.name, fill: ent.color,
       });
-      if (ent.kind === "character") {
-        const d = starPath(ent.starPoints, CHAR_ROW_H * 0.42, CHAR_ROW_H * 0.18);
-        for (const m of ms) {
-          const x = xScale(m.o);
-          const y = yByEntity.get(name);
-          const el = svg("path", {
-            d,
-            transform: `translate(${x.toFixed(2)},${y.toFixed(2)})`,
-            class: "mention",
-          });
-          el.appendChild(svg("title", {}, [
-            document.createTextNode(`${name} · offset ${m.o.toLocaleString()} · ¶${m.g} · ${PARTS.names[m.p]}`)
-          ]));
-          g.appendChild(el);
-        }
-      } else if (ent.kind === "sun") {
-        const r = sunRadius(ent.apparentBrightness);
-        for (const m of ms) {
-          const x = xScale(m.o);
-          const y = yByEntity.get(name);
-          const el = svg("circle", {
-            cx: x, cy: y, r,
-            class: "mention",
-            stroke: "rgba(40,30,10,0.45)",
-            "stroke-width": 0.5,
-          });
-          el.appendChild(svg("title", {}, [
-            document.createTextNode(`${name} (brightness ${ent.apparentBrightness}) · offset ${m.o.toLocaleString()} · ${PARTS.names[m.p]}`)
-          ]));
-          g.appendChild(el);
-        }
-      } else if (ent.kind === "theme") {
-        for (const m of ms) {
-          const x = xScale(m.o);
-          const y = yByEntity.get(name);
-          const el = svg("circle", {
-            cx: x, cy: y, r: 2.6, class: "mention",
-          });
-          el.appendChild(svg("title", {}, [
-            document.createTextNode(`${name} · offset ${m.o.toLocaleString()} · ${PARTS.names[m.p]}`)
-          ]));
-          g.appendChild(el);
-        }
+      const isChar = ent.kind === "character";
+      const d = isChar ? starPath(ent.starPoints, starR, starR * 0.42) : null;
+      const r = isChar ? 0
+        : ent.kind === "sun" ? Math.max(1.8, sunRadius(ent.apparentBrightness) * 0.42)
+        : 1.6;                                   // themes: small plain dots
+      for (const m of ms) {
+        const mx = colX.get(m.c) + laneX.get(ent.name) * colW;
+        const my = yScale(m.w);
+        const el = isChar
+          ? svg("path", { d, transform: `translate(${mx.toFixed(2)},${my.toFixed(2)})`,
+                          class: "mention" })
+          : ent.kind === "sun"
+            ? svg("circle", { cx: mx, cy: my, r, class: "mention",
+                              stroke: "var(--sun-stroke)", "stroke-width": 0.5 })
+            : svg("circle", { cx: mx, cy: my, r, class: "mention" });
+        el.appendChild(svg("title", {}, [document.createTextNode(
+          `${ent.name} · chapter ${m.c} · word ${(m.w + 1).toLocaleString()}`
+          + ` of ${wordsOf.get(m.c).toLocaleString()}`)]));
+        g.appendChild(el);
       }
-      chartEl.appendChild(g);
+      chapEl.appendChild(g);
     }
 
     updateVisibility();
   }
 
   function updateVisibility() {
-    const groups = chartEl.querySelectorAll(".entity-group");
-    groups.forEach(g => {
-      const name = g.getAttribute("data-entity");
-      const isSelected = selected.get(name);
-      g.style.opacity = isSelected
-        ? 1
-        : getComputedStyle(document.documentElement)
-            .getPropertyValue("--unselected-opacity").trim();
-    });
+    const faded = getComputedStyle(document.documentElement)
+      .getPropertyValue("--unselected-opacity").trim();
+    for (const chart of document.querySelectorAll("svg.chart")) {
+      const groups = [...chart.querySelectorAll(".entity-group")];
+      groups.forEach(g => {
+        g.style.opacity = selected.get(g.getAttribute("data-entity")) ? 1 : faded;
+      });
+      // SVG has no z-index: re-append selected groups so they paint on top
+      // of faded ones (matters most in the dense chapter columns).
+      groups.filter(g => selected.get(g.getAttribute("data-entity")))
+            .forEach(g => chart.appendChild(g));
+    }
   }
+
+  // ---------- light / dark toggle ----------
+  const SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  const MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  const themeBtn = document.getElementById("theme-toggle");
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    const next = t === "dark" ? "light" : "dark";
+    themeBtn.innerHTML = t === "dark" ? SUN_ICON : MOON_ICON;
+    themeBtn.title = `Switch to ${next} mode`;
+    themeBtn.setAttribute("aria-label", themeBtn.title);
+    try { localStorage.setItem("nightfall-theme", t); } catch (e) {}
+  }
+  applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+  themeBtn.addEventListener("click", () =>
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+  // ---------- About modal ----------
+  const about = document.getElementById("about");
+  document.getElementById("about-open").addEventListener("click", () => about.showModal());
+  document.getElementById("about-close").addEventListener("click", () => about.close());
+  // Click on the backdrop (outside the box) closes it too.
+  about.addEventListener("click", (e) => {
+    const r = about.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right
+                && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!inside) about.close();
+  });
+
+  // ---------- tabs ----------
+  const TABS = ["overview", "chapters"];
+  let activeTab = "overview";
+  function showTab(name) {
+    activeTab = TABS.includes(name) ? name : "overview";
+    document.querySelectorAll(".tabs button").forEach(b =>
+      b.setAttribute("aria-selected", b.dataset.tab === activeTab));
+    for (const t of TABS) {
+      document.getElementById(`panel-${t}`).hidden = t !== activeTab;
+    }
+    renderActive();
+  }
+  function renderActive() {
+    // Only the visible panel has a width to measure.
+    if (activeTab === "chapters") renderChapters(); else render();
+  }
+  document.querySelectorAll(".tabs button").forEach(b =>
+    b.addEventListener("click", () => { location.hash = b.dataset.tab; }));
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 
   // Slider
   const slider = document.getElementById("opacity-slider");
@@ -559,11 +1020,11 @@
   slider.addEventListener("input", syncSlider);
   syncSlider();
 
-  render();
+  showTab(location.hash.slice(1));
   let rt = null;
   window.addEventListener("resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(render, 80);
+    rt = setTimeout(renderActive, 80);
   });
 })();
 </script>

@@ -7,308 +7,396 @@
       "part": 1,
       "char_offset": 4122,
       "score": 100.0,
-      "opening": "It was a dazzling four-sun afternoon. Great golden Onos was "
+      "opening": "It was a dazzling four-sun afternoon. Great golden Onos was ",
+      "word_offset": 688,
+      "word_count": 1049
     },
     {
       "number": 2,
       "part": 1,
       "char_offset": 10288,
       "score": 100.0,
-      "opening": "Half a world away, one of Sheerin 501's Saro University coll"
+      "opening": "Half a world away, one of Sheerin 501's Saro University coll",
+      "word_offset": 1737,
+      "word_count": 2943
     },
     {
       "number": 3,
       "part": 1,
       "char_offset": 27376,
       "score": 100.0,
-      "opening": "Harrim 682 was a big beefy man of about fifty, with great sl"
+      "opening": "Harrim 682 was a big beefy man of about fifty, with great sl",
+      "word_offset": 4680,
+      "word_count": 2270
     },
     {
       "number": 4,
       "part": 1,
       "char_offset": 40260,
       "score": 100.0,
-      "opening": "The great dome of the Saro University Observatory, rising ma"
+      "opening": "The great dome of the Saro University Observatory, rising ma",
+      "word_offset": 6950,
+      "word_count": 1339
     },
     {
       "number": 5,
       "part": 1,
       "char_offset": 47748,
       "score": 100.0,
-      "opening": "Siferra paused only long enough to snatch a pick and a brush"
+      "opening": "Siferra paused only long enough to snatch a pick and a brush",
+      "word_offset": 8289,
+      "word_count": 951
     },
     {
       "number": 6,
       "part": 1,
       "char_offset": 53096,
       "score": 100.0,
-      "opening": "Kelaritan said, \"We've arranged everything for your inspecti"
+      "opening": "Kelaritan said, \"We've arranged everything for your inspecti",
+      "word_offset": 9240,
+      "word_count": 4030
     },
     {
       "number": 7,
       "part": 1,
       "char_offset": 76422,
       "score": 100.0,
-      "opening": "Parking his motor scooter in the faculty lot just below the "
+      "opening": "Parking his motor scooter in the faculty lot just below the ",
+      "word_offset": 13270,
+      "word_count": 3077
     },
     {
       "number": 8,
       "part": 1,
       "char_offset": 94431,
       "score": 100.0,
-      "opening": "Theremon was at the Six Suns Club a little after nine. It wa"
+      "opening": "Theremon was at the Six Suns Club a little after nine. It wa",
+      "word_offset": 16347,
+      "word_count": 3591
     },
     {
       "number": 9,
       "part": 1,
       "char_offset": 115111,
       "score": 99.0,
-      "opening": "Athor 77's eyes narrowed, and he scrutinized the little shea"
+      "opening": "Athor 77's eyes narrowed, and he scrutinized the little shea",
+      "word_offset": 19938,
+      "word_count": 2031
     },
     {
       "number": 10,
       "part": 1,
       "char_offset": 126850,
       "score": 100.0,
-      "opening": "The headquarters of the Apostles of Flame was a slender but "
+      "opening": "The headquarters of the Apostles of Flame was a slender but ",
+      "word_offset": 21969,
+      "word_count": 3832
     },
     {
       "number": 11,
       "part": 1,
       "char_offset": 148834,
       "score": 98.9,
-      "opening": "The summer rainy season was in full spate the afternoon Shee"
+      "opening": "The summer rainy season was in full spate the afternoon Shee",
+      "word_offset": 25801,
+      "word_count": 1998
     },
     {
       "number": 12,
       "part": 1,
       "char_offset": 160153,
       "score": 98.9,
-      "opening": "This was Siferra 89's third day back at Saro University, and"
+      "opening": "This was Siferra 89's third day back at Saro University, and",
+      "word_offset": 27799,
+      "word_count": 2939
     },
     {
       "number": 13,
       "part": 1,
       "char_offset": 177445,
       "score": 100.0,
-      "opening": "\"Well, how did he take it?\" Theremon asked. \"Better than you"
+      "opening": "\"Well, how did he take it?\" Theremon asked. \"Better than you",
+      "word_offset": 30738,
+      "word_count": 1544
     },
     {
       "number": 14,
       "part": 1,
       "char_offset": 186464,
       "score": 100.0,
-      "opening": "Athor 77 felt fatigue sweeping through him in shimmering wav"
+      "opening": "Athor 77 felt fatigue sweeping through him in shimmering wav",
+      "word_offset": 32282,
+      "word_count": 2978
     },
     {
       "number": 15,
       "part": 1,
       "char_offset": 203596,
       "score": 100.0,
-      "opening": "Beenay said, \"Am I to understand that the village was destro"
+      "opening": "Beenay said, \"Am I to understand that the village was destro",
+      "word_offset": 35260,
+      "word_count": 2863
     },
     {
       "number": 16,
       "part": 1,
       "char_offset": 220778,
       "score": 100.0,
-      "opening": "At this hour the Observatory was practically deserted. No on"
+      "opening": "At this hour the Observatory was practically deserted. No on",
+      "word_offset": 38123,
+      "word_count": 2485
     },
     {
       "number": 17,
       "part": 1,
       "char_offset": 235110,
       "score": 98.4,
-      "opening": "\"For the first time in my life,\" Athor said, \"I find myself "
+      "opening": "\"For the first time in my life,\" Athor said, \"I find myself ",
+      "word_offset": 40608,
+      "word_count": 4676
     },
     {
       "number": 18,
       "part": 2,
       "char_offset": 262576,
       "score": 100.0,
-      "opening": "\"You'd better be careful,\" Beenay said. He was beginning to "
+      "opening": "\"You'd better be careful,\" Beenay said. He was beginning to ",
+      "word_offset": 45284,
+      "word_count": 866
     },
     {
       "number": 19,
       "part": 2,
       "char_offset": 267569,
       "score": 100.0,
-      "opening": "Theremon had never really expected to find himself taking a "
+      "opening": "Theremon had never really expected to find himself taking a ",
+      "word_offset": 46150,
+      "word_count": 2396
     },
     {
       "number": 20,
       "part": 2,
       "char_offset": 281920,
       "score": 100.0,
-      "opening": "Athor thrust out a belligerent lower lip and glared in rage "
+      "opening": "Athor thrust out a belligerent lower lip and glared in rage ",
+      "word_offset": 48546,
+      "word_count": 2186
     },
     {
       "number": 21,
       "part": 2,
       "char_offset": 294534,
       "score": 100.0,
-      "opening": "Siferra crossed the room to Theremon's side and said quietly"
+      "opening": "Siferra crossed the room to Theremon's side and said quietly",
+      "word_offset": 50732,
+      "word_count": 3089
     },
     {
       "number": 22,
       "part": 2,
       "char_offset": 312520,
       "score": 100.0,
-      "opening": "That had been three weeks ago. Fleeing angrily from Theremon"
+      "opening": "That had been three weeks ago. Fleeing angrily from Theremon",
+      "word_offset": 53821,
+      "word_count": 2808
     },
     {
       "number": 23,
       "part": 2,
       "char_offset": 328490,
       "score": 100.0,
-      "opening": "Sheerin led the way to the next room. There were softer chai"
+      "opening": "Sheerin led the way to the next room. There were softer chai",
+      "word_offset": 56629,
+      "word_count": 2317
     },
     {
       "number": 24,
       "part": 2,
       "char_offset": 341974,
       "score": 100.0,
-      "opening": "The main room was in an uproar. Everyone clustered around Fa"
+      "opening": "The main room was in an uproar. Everyone clustered around Fa",
+      "word_offset": 58946,
+      "word_count": 2898
     },
     {
       "number": 25,
       "part": 2,
       "char_offset": 358628,
       "score": 100.0,
-      "opening": "The tiny bit of encroaching blackness was perhaps the width "
+      "opening": "The tiny bit of encroaching blackness was perhaps the width ",
+      "word_offset": 61844,
+      "word_count": 3210
     },
     {
       "number": 26,
       "part": 2,
       "char_offset": 376989,
       "score": 100.0,
-      "opening": "The astronomer had interposed himself between the light and "
+      "opening": "The astronomer had interposed himself between the light and ",
+      "word_offset": 65054,
+      "word_count": 3689
     },
     {
       "number": 27,
       "part": 2,
       "char_offset": 398648,
       "score": 100.0,
-      "opening": "They made their way down the clattering spiral staircase to "
+      "opening": "They made their way down the clattering spiral staircase to ",
+      "word_offset": 68743,
+      "word_count": 3263
     },
     {
       "number": 28,
       "part": 3,
       "char_offset": 417703,
       "score": 100.0,
-      "opening": "The first thing of which Theremon became aware, after a long"
+      "opening": "The first thing of which Theremon became aware, after a long",
+      "word_offset": 72006,
+      "word_count": 2535
     },
     {
       "number": 29,
       "part": 3,
       "char_offset": 432202,
       "score": 100.0,
-      "opening": "Sometimes cowardice has its advantages, Sheerin told himself"
+      "opening": "Sometimes cowardice has its advantages, Sheerin told himself",
+      "word_offset": 74541,
+      "word_count": 2093
     },
     {
       "number": 30,
       "part": 3,
       "char_offset": 444041,
       "score": 93.3,
-      "opening": "The Darkness was still upon the world, the Stars still were "
+      "opening": "The Darkness was still upon the world, the Stars still were ",
+      "word_offset": 76634,
+      "word_count": 3676
     },
     {
       "number": 31,
       "part": 3,
       "char_offset": 464855,
       "score": 100.0,
-      "opening": "It was late afternoon, the third day since the eclipse. Been"
+      "opening": "It was late afternoon, the third day since the eclipse. Been",
+      "word_offset": 80310,
+      "word_count": 3541
     },
     {
       "number": 32,
       "part": 3,
       "char_offset": 485259,
       "score": 100.0,
-      "opening": "Theremon had never been much of an outdoorsman. He thought o"
+      "opening": "Theremon had never been much of an outdoorsman. He thought o",
+      "word_offset": 83851,
+      "word_count": 4357
     },
     {
       "number": 33,
       "part": 3,
       "char_offset": 510006,
       "score": 100.0,
-      "opening": "Theremon glanced to his left, into a clump of bushes with hu"
+      "opening": "Theremon glanced to his left, into a clump of bushes with hu",
+      "word_offset": 88208,
+      "word_count": 1543
     },
     {
       "number": 34,
       "part": 3,
       "char_offset": 518704,
       "score": 100.0,
-      "opening": "For three days-or perhaps it was four; the time went by like"
+      "opening": "For three days-or perhaps it was four; the time went by like",
+      "word_offset": 89751,
+      "word_count": 2806
     },
     {
       "number": 35,
       "part": 3,
       "char_offset": 535072,
       "score": 100.0,
-      "opening": "The morning was misty and cool. Thick swirls of fog blew thr"
+      "opening": "The morning was misty and cool. Thick swirls of fog blew thr",
+      "word_offset": 92557,
+      "word_count": 3393
     },
     {
       "number": 36,
       "part": 3,
       "char_offset": 554310,
       "score": 100.0,
-      "opening": "There were four suns in the sky: Onos, Dovim, Patru, Trey. F"
+      "opening": "There were four suns in the sky: Onos, Dovim, Patru, Trey. F",
+      "word_offset": 95950,
+      "word_count": 2875
     },
     {
       "number": 37,
       "part": 3,
       "char_offset": 570537,
       "score": 100.0,
-      "opening": "He was hurting in a hundred places. He wasn't at all sure ho"
+      "opening": "He was hurting in a hundred places. He wasn't at all sure ho",
+      "word_offset": 98825,
+      "word_count": 4039
     },
     {
       "number": 38,
       "part": 3,
       "char_offset": 593859,
       "score": 98.2,
-      "opening": "\"Do you know the name of this neighborhood?\" Siferra asked. "
+      "opening": "\"Do you know the name of this neighborhood?\" Siferra asked. ",
+      "word_offset": 102864,
+      "word_count": 2768
     },
     {
       "number": 39,
       "part": 3,
       "char_offset": 609831,
       "score": 93.3,
-      "opening": "Even after all he had seen in the course of having come this"
+      "opening": "Even after all he had seen in the course of having come this",
+      "word_offset": 105632,
+      "word_count": 3885
     },
     {
       "number": 40,
       "part": 3,
       "char_offset": 632211,
       "score": 100.0,
-      "opening": "In a moment everything was changed. Beenay led Theremon and "
+      "opening": "In a moment everything was changed. Beenay led Theremon and ",
+      "word_offset": 109517,
+      "word_count": 2417
     },
     {
       "number": 41,
       "part": 3,
       "char_offset": 646205,
       "score": 100.0,
-      "opening": "At the boundary between Restoration Province and Six Suns th"
+      "opening": "At the boundary between Restoration Province and Six Suns th",
+      "word_offset": 111934,
+      "word_count": 3541
     },
     {
       "number": 42,
       "part": 3,
       "char_offset": 666755,
       "score": 100.0,
-      "opening": "It was hard for Siferra to believe that she had actually man"
+      "opening": "It was hard for Siferra to believe that she had actually man",
+      "word_offset": 115475,
+      "word_count": 1972
     },
     {
       "number": 43,
       "part": 3,
       "char_offset": 677865,
       "score": 100.0,
-      "opening": "Folimun said, \"There's not really any need to glower at me l"
+      "opening": "Folimun said, \"There's not really any need to glower at me l",
+      "word_offset": 117447,
+      "word_count": 2565
     },
     {
       "number": 44,
       "part": 3,
       "char_offset": 692917,
       "score": 100.0,
-      "opening": "They stepped from the tent. The early light of Onos was a pi"
+      "opening": "They stepped from the tent. The early light of Onos was a pi",
+      "word_offset": 120012,
+      "word_count": 1193
     }
   ]
 }

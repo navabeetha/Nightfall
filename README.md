@@ -16,7 +16,11 @@ Slice 0 (exact-match extractor) and Slice 1 (SVG overview) are done, and chapter
   - `02_visualize.py` — bundles mentions + chapters + styling → `viz/data.js`
   - `data/` — gitignored raw inputs, plus derived metadata
     - `chapter_starts.txt` — first ~10 words of each of the 44 chapters, typed from the physical book. Only used to *locate* chapters (fuzzy match); the PDF text is canonical
-- `viz/slice1_overview.html` — hand-rolled SVG overview; open directly in a browser
+- `viz/slice1_overview.html` — "Nightfall Analysis" page, hand-rolled SVG. A header has a light/dark toggle (dark by default) and an About dialog. A shared filter sidebar lists major characters (fixed order), minor characters (unticked by default), suns and themes. It has two tabs:
+  - **Overview:** separate Characters / Suns / Themes charts across the whole book. Only ticked entities get a row.
+  - **Chapters** (`#chapters` in the URL): one column per chapter, words running down, sized to fit the window.
+
+  Open it directly in a browser.
 
 ## Run
 
@@ -39,11 +43,11 @@ open ../viz/slice1_overview.html
 
 ## Tests
 
-`cd analysis && pytest -q` runs `test_pipeline.py` (10 tests, under 1s):
+`cd analysis && pytest -q` runs `test_pipeline.py` (12 tests, under 1s):
 
 1. **Chapters:** there are 44, numbered 1–44 in order, and each starts a new paragraph.
 2. **Parts:** parts 1–3 start at chapters 1, 18 and 28.
-3. **Known answers:** renamed/absent names have 0 hits. Faro and Yimot share 27 paragraphs. There are 4,406 mentions, and each one's chapter is consistent with its part.
+3. **Known answers:** renamed/absent names have 0 hits. Faro and Yimot share 27 paragraphs. There are 4,406 mentions; each one's chapter matches its part, and its word position falls inside that chapter.
 4. **`split_at()` unit cases:** existing paragraph starts are left alone, and mid-paragraph starts get split.
 5. **Fuzzy tolerance:** typo'd anchors still find the right place, and nonsense anchors stop with a clear error.
 

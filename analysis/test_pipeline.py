@@ -114,6 +114,26 @@ def test_every_mention_has_a_chapter_consistent_with_its_part(mentions, book):
         assert part_of[m["chapter"]] == m["part"], m
 
 
+@needs_book
+def test_every_mention_word_falls_inside_its_chapter(mentions, book):
+    """Word positions feed the chapter-columns viz; a mention outside its
+    chapter's word range would be drawn off the bottom of its column."""
+    rows, _ = mentions
+    _, chapters = book
+    by_no = {c.number: c for c in chapters}
+    for m in rows:
+        if m["chapter"] == 0:
+            continue
+        c = by_no[m["chapter"]]
+        assert 0 <= m["word_idx"] - c.word_offset < c.word_count, m
+
+
+def test_word_starts_skips_page_markers():
+    text = "one two\n\n----- PAGE 7 -----\n\nthree"
+    starts = ch.word_starts(text)
+    assert [text[i:].split()[0] for i in starts] == ["one", "two", "three"]
+
+
 # ---------------------------------------------------------------------------
 # 4. split_at() unit cases
 # ---------------------------------------------------------------------------

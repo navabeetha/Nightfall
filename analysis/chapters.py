@@ -27,13 +27,14 @@ source.txt and not plain clean_text() output.
 
 from __future__ import annotations
 
+import bisect
 import re
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
 from rapidfuzz import fuzz
 
-from text_utils import clean_text
+from text_utils import PAGE_MARKER_RE, clean_text
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -60,6 +61,8 @@ class Chapter:
     char_offset: int      # start of chapter in the chapter-split cleaned text
     score: float          # fuzzy match score, 0-100
     opening: str          # first ~60 chars of the chapter, taken from the PDF text
+    word_offset: int      # index of the chapter's first word in the whole book
+    word_count: int       # words in this chapter (to the next chapter / end of text)
 
 
 # ---------------------------------------------------------------------------
@@ -185,15 +188,48 @@ def split_at(text: str, offsets: list[int]) -> tuple[str, list[int]]:
     return "".join(pieces), new_offsets
 
 
+_WORD_RE = re.compile(r"\S+")
+_PAGE_MARKER_INLINE = re.compile(PAGE_MARKER_RE.pattern.strip("^$"), re.M)
+
+
+def word_starts(text: str) -> list[int]:
+    """Char offset of every word, in order. "Word" = run of non-space chars.
+
+    Words inside "----- PAGE N -----" markers don't count: they're PDF
+    artefacts, and there are ~300 of them (each would add 4 fake words).
+    Use bisect on this list to turn any char offset into a word index.
+    """
+    markers = [(m.start(), m.end()) for m in _PAGE_MARKER_INLINE.finditer(text)]
+    starts: list[int] = []
+    mi = 0
+    for m in _WORD_RE.finditer(text):
+        while mi < len(markers) and markers[mi][1] <= m.start():
+            mi += 1
+        if mi < len(markers) and markers[mi][0] <= m.start() < markers[mi][1]:
+            continue
+        starts.append(m.start())
+    return starts
+
+
+def word_index(starts: list[int], offset: int) -> int:
+    """Index of the word containing (or just before) char `offset`."""
+    return max(0, bisect.bisect_right(starts, offset) - 1)
+
+
 def load_book_text() -> tuple[str, list[Chapter]]:
     """source.txt -> (chapter-split cleaned text, 44 Chapter records)."""
     cleaned = clean_text(SOURCE_TXT.read_text(encoding="utf-8"))
     located = locate_chapters(cleaned, load_anchors())
     text, offsets = split_at(cleaned, [off for _, _, off, _ in located])
+    starts = word_starts(text)
+    word_offsets = [word_index(starts, off) for off in offsets]
+    word_ends = word_offsets[1:] + [len(starts)]   # last chapter runs to the end
     chapters = [
         Chapter(number=no, part=part, char_offset=off, score=round(score, 1),
-                opening=text[off:off + 60].split("\n")[0])
-        for (no, part, _, score), off in zip(located, offsets)
+                opening=text[off:off + 60].split("\n")[0],
+                word_offset=w0, word_count=w1 - w0)
+        for (no, part, _, score), off, w0, w1
+        in zip(located, offsets, word_offsets, word_ends)
     ]
     return text, chapters
 
@@ -207,4 +243,4 @@ if __name__ == "__main__":
     text, chapters = load_book_text()
     for c in chapters:
         print(f"{c.number:>2}  part {c.part}  @{c.char_offset:>7,}  "
-              f"score {c.score:5.1f}  {c.opening!r}")
+              f"score {c.score:5.1f}  {c.word_count:>5,} words  {c.opening!r}")

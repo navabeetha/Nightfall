@@ -9,7 +9,9 @@ Reads:
 Writes:
   data/mentions.json     — one row per dedup'd mention:
       { entity, kind, tier?, alias_matched,
-        char_offset_clean, paragraph_idx, part, chapter }
+        char_offset_clean, paragraph_idx, part, chapter, word_idx }
+      word_idx counts words from the start of the book (page markers excluded);
+      subtract the chapter's word_offset for position within the chapter.
   data/chapters.json     — { total_chars, chapters: [{number, part,
         char_offset, score, opening}] }  (derived metadata, safe to commit)
 
@@ -35,7 +37,7 @@ import re
 import sys
 from pathlib import Path
 
-from chapters import chapters_as_dicts, load_book_text
+from chapters import chapters_as_dicts, load_book_text, word_index, word_starts
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -112,6 +114,8 @@ def extract_mentions(cleaned: str, chapters: list, chars_json: dict
     for m in re.finditer(r"\n\n", cleaned):
         para_starts.append(m.end())
 
+    words = word_starts(cleaned)
+
     def paragraph_for(offset: int) -> int:
         return bisect.bisect_right(para_starts, offset) - 1
 
@@ -133,6 +137,7 @@ def extract_mentions(cleaned: str, chapters: list, chars_json: dict
                     "paragraph_idx": paragraph_for(offset),
                     "part": part_for(offset),
                     "chapter": chapter_for(offset),
+                    "word_idx": word_index(words, offset),
                 }
                 if "tier" in ent:
                     row["tier"] = ent["tier"]
